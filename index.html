@@ -301,7 +301,7 @@ svg.chart{display:block;width:100%;height:auto}
 
       <div class="card-body">
         <div class="form-group">
-          <input type="text" id="username" name="username" autocomplete="username" required="" placeholder="" />
+          <input type="email" id="username" name="username" autocomplete="username" required="" placeholder="" />
           <label for="username" class="form-label" data-text="USERNAME">USERNAME</label>
         </div>
 
@@ -718,11 +718,23 @@ const ADMIN_EMAIL = "youssefkhaledyoussef869@gmail.com";
 // ══════════════════════════════════════════════════════
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js';
 import { getAuth, signInWithEmailAndPassword, signOut, updatePassword, EmailAuthProvider, reauthenticateWithCredential } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js';
-import { getDatabase, ref, query, orderByChild, limitToLast, limitToFirst, endBefore, startAt, startAfter, endAt, equalTo, get, set, push, update, onValue, runTransaction, remove } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-database.js';
+import { getDatabase, ref, query, orderByChild, limitToLast, limitToFirst, endBefore, startAt, startAfter, endAt, equalTo, get as firebaseGet, set as firebaseSet, push, update as firebaseUpdate, onValue, runTransaction as firebaseRunTransaction, remove as firebaseRemove } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-database.js';
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
+
+// Cover database reads and writes with the shared transition screen.
+async function trackedDatabaseRequest(request){
+  showLoader();
+  try{return await request();}
+  finally{hideLoader();}
+}
+const get=(...args)=>trackedDatabaseRequest(()=>firebaseGet(...args));
+const set=(...args)=>trackedDatabaseRequest(()=>firebaseSet(...args));
+const update=(...args)=>trackedDatabaseRequest(()=>firebaseUpdate(...args));
+const runTransaction=(...args)=>trackedDatabaseRequest(()=>firebaseRunTransaction(...args));
+const remove=(...args)=>trackedDatabaseRequest(()=>firebaseRemove(...args));
 
 // ══════════════════════════════════════════════════════
 //  UTILITIES
@@ -842,12 +854,13 @@ async function doLogin(){
   const mins=isLockedOut();
   if(mins){ loginErr.textContent=`Too many failed attempts. Wait ${mins} min(s).`; return; }
   const email=liEmail.value.trim(), pass=liPass.value;
+  if(!loginForm.reportValidity()) return;
   if(!email||!pass){ loginErr.textContent='Enter admin email and access key.'; return; }
   loginBtn.disabled=true;
   showLoader();
   try{
     const cred=await signInWithEmailAndPassword(auth,email,pass);
-    if(cred.user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
+    if((cred.user.email||'').toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
       await signOut(auth);
       loginErr.textContent='Access denied. This account is not authorized.';
       recordFailedLogin();
@@ -868,7 +881,7 @@ async function doLogin(){
 }
 
 auth.onAuthStateChanged(async user=>{
-  if(user && user.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()){
+  if(user && (user.email||'').toLowerCase()===ADMIN_EMAIL.toLowerCase()){
     onAdminSignedIn(user);
   } else if(user){
     await signOut(auth);
@@ -1951,28 +1964,28 @@ async function loadReturns(){
       <div class="complaint-card">
         <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px">
           <span style="font-weight:700;color:var(--orange)">#${esc(r.id)}</span>
-          <span class="badge badge-return">Return</span>
+          <span class="badge badge-return">${esc(r.status||'requested')}</span>
           <span style="font-size:11px;color:var(--muted)">${fmtDate(r.at)}</span>
         </div>
         <div style="font-size:12px">${esc(r.email||r.uid||'')}</div>
         <div style="font-size:13px;color:#ccc">${esc(r.reason||r.message||'')}</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
+        ${(r.status||'requested')==='requested'?`<div style="display:flex;gap:6px;flex-wrap:wrap">
           <button class="btn btn-lime btn-xs" onclick="window._approveReturn('${esc(r.id)}')">Approve</button>
-          <button class="btn btn-red btn-xs" onclick="window._denyReturn('${esc(r.id)}')">Deny</button>
-        </div>
+          <button class="btn btn-red btn-xs" onclick="window._denyReturn('${esc(r.id)}')">Reject</button>
+        </div>`:''}
       </div>`).join('');
   }catch(e){ wrap.innerHTML='<div style="color:var(--muted)">Failed to load</div>'; }
 }
 window._approveReturn=async function(id){
   try{
-    await update(ref(db,`returns/${id}`),{status:'approved',updatedAt:Date.now()});
+    await update(ref(db,`returns/${id}`),{status:'approved'});
     toast('Return approved','ok'); loadReturns();
   }catch(e){ toast('Failed','err'); }
 };
 window._denyReturn=async function(id){
   try{
-    await update(ref(db,`returns/${id}`),{status:'denied',updatedAt:Date.now()});
-    toast('Return denied','ok'); loadReturns();
+    await update(ref(db,`returns/${id}`),{status:'rejected'});
+    toast('Return rejected','ok'); loadReturns();
   }catch(e){ toast('Failed','err'); }
 };
 
