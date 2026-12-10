@@ -301,12 +301,12 @@ svg.chart{display:block;width:100%;height:auto}
 
       <div class="card-body">
         <div class="form-group">
-          <input type="text" id="username" name="username" autocomplete="username" required="" placeholder=" " />
+          <input type="email" id="username" name="username" autocomplete="username" required="" placeholder="" />
           <label for="username" class="form-label" data-text="USERNAME">USERNAME</label>
         </div>
 
         <div class="form-group">
-          <input type="password" id="password" name="password" autocomplete="current-password" required="" placeholder=" " />
+          <input type="password" id="password" name="password" autocomplete="current-password" required="" placeholder="" />
           <label for="password" class="form-label" data-text="ACCESS_KEY">ACCESS_KEY</label>
         </div>
 
@@ -506,4 +506,1911 @@ if (location.protocol === 'file:') {
           <div id="discount-form" style="display:none;margin-bottom:12px">
             <div class="card-sm">
               <div class="row2">
-```
+                <div class="form-row"><label>Code Name</label><input type="text" id="dc-name" placeholder="SUMMER20" style="text-transform:uppercase"></div>
+                <div class="form-row"><label>Percent Off</label><input type="number" id="dc-pct" min="1" max="100" placeholder="20"></div>
+              </div>
+              <div class="form-row"><label>Expiry Date</label><input type="date" id="dc-expiry"></div>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-lime btn-sm" id="dc-save-btn">Save</button>
+                <button class="btn btn-dark btn-sm" id="dc-cancel-btn">Cancel</button>
+              </div>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="tbl" id="discounts-tbl">
+              <thead><tr><th>Code</th><th>%</th><th>Expiry</th><th>Actions</th></tr></thead>
+              <tbody id="discounts-body"><tr><td colspan="4" style="color:var(--muted)">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ── LOYALTY CARD ── -->
+        <div class="sec-title">🃏 Loyalty Card Config</div>
+        <div class="card">
+          <div class="card-title">Loyalty Tiers</div>
+          <div class="row2">
+            <div class="form-row"><label>Tier A Stamps</label><input type="number" id="loy-a" min="1" placeholder="e.g. 5"></div>
+            <div class="form-row"><label>Tier A Discount %</label><input type="number" id="loy-ap" min="1" max="100" placeholder="e.g. 10"></div>
+          </div>
+          <div class="row2">
+            <div class="form-row"><label>Tier B Stamps</label><input type="number" id="loy-b" min="1" placeholder="e.g. 10"></div>
+            <div class="form-row"><label>Tier B Discount %</label><input type="number" id="loy-bp" min="1" max="100" placeholder="e.g. 20"></div>
+          </div>
+          <div class="form-row"><label>Card Expiry (days)</label><input type="number" id="loy-days" min="1" placeholder="e.g. 365"></div>
+          <button class="btn btn-lime btn-sm" id="loy-save-btn">Save Loyalty Config</button>
+          <div id="loy-err" style="color:var(--red);font-size:12px;margin-top:6px;min-height:14px"></div>
+        </div>
+
+        <!-- ── STORE SETTINGS ── -->
+        <div class="sec-title">🏪 Store Settings</div>
+        <div class="card">
+          <div class="card-title">Payment & Contact</div>
+          <div class="form-row"><label>Wallet Number (payment)</label><input type="text" id="st-wallet"></div>
+          <div class="form-row"><label>Contact Phone</label><input type="text" id="st-phone"></div>
+          <div class="form-row"><label>Store Email</label><input type="email" id="st-mail"></div>
+          <div class="form-row"><label>OTP Service URL</label><input type="url" id="st-otpurl"></div>
+          <div class="form-row"><label>Notification Webhook URL</label><input type="url" id="st-notifyurl"></div>
+          <div class="form-row"><label>Policy Text</label><textarea id="st-policy" rows="4"></textarea></div>
+          <div class="card-title" style="margin-top:14px">Shipping Fees</div>
+          <div class="row2">
+            <div class="form-row"><label>Cairo / Giza Rate (EGP)</label><input type="number" id="st-ship-cg" min="0"></div>
+            <div class="form-row"><label>Other Governorates Rate</label><input type="number" id="st-ship-other" min="0"></div>
+          </div>
+          <div class="form-row"><label>Free Shipping Threshold (EGP)</label><input type="number" id="st-ship-free" min="0"></div>
+          <button class="btn btn-lime btn-sm" id="st-save-btn">Save Store Settings</button>
+          <div id="st-err" style="color:var(--red);font-size:12px;margin-top:6px;min-height:14px"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Admin Profile</div>
+          <div class="form-row"><label>Display Name</label><input type="text" id="ap-name"></div>
+          <div class="form-row">
+            <label>Profile Photo</label>
+            <input type="file" id="ap-photo" accept="image/*">
+            <img id="ap-photo-preview" class="img-preview" style="display:none;margin-top:6px" alt="preview">
+          </div>
+          <button class="btn btn-lime btn-sm" id="ap-save-btn">Save Profile</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Change Password</div>
+          <div class="form-row"><label>Current Password</label><input type="password" id="cp-current" autocomplete="current-password"></div>
+          <div class="form-row"><label>New Password</label><input type="password" id="cp-new" autocomplete="new-password"></div>
+          <div class="form-row"><label>Confirm New Password</label><input type="password" id="cp-confirm" autocomplete="new-password"></div>
+          <button class="btn btn-lime btn-sm" id="cp-btn">Change Password</button>
+          <div id="cp-err" style="color:var(--red);font-size:12px;margin-top:6px;min-height:14px"></div>
+        </div>
+
+      </div><!-- /panel-inner -->
+    </div><!-- /dashboard-panel -->
+
+    <!-- ── ORDERS TAB ── -->
+    <div class="tab-panel" id="orders-panel" role="tabpanel">
+      <div class="panel-inner">
+
+        <!-- Filters -->
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input type="text" class="search-box" id="ord-search" placeholder="Order code or customer…" style="flex:1;min-width:120px" autocomplete="off">
+          <select id="ord-status-filter" style="background:#0d0d0d;border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:var(--text)">
+            <option value="">All Status</option>
+            <option value="placed">Placed</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="shipped">Shipped</option>
+            <option value="out">Out for Delivery</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <div id="orders-list" style="display:flex;flex-direction:column;gap:10px">
+          <div style="color:var(--muted);font-size:13px;text-align:center;padding:20px">Loading orders…</div>
+        </div>
+
+        <!-- Complaints -->
+        <div class="sec-title" style="margin-top:8px">💬 Complaints</div>
+        <div id="complaints-list" style="display:flex;flex-direction:column;gap:10px">
+          <div style="color:var(--muted);font-size:13px">Loading…</div>
+        </div>
+
+        <!-- Returns -->
+        <div class="sec-title" style="margin-top:8px">↩ Return Requests</div>
+        <div id="returns-list" style="display:flex;flex-direction:column;gap:10px">
+          <div style="color:var(--muted);font-size:13px">Loading…</div>
+        </div>
+
+      </div>
+    </div><!-- /orders-panel -->
+
+    <!-- ── SCAN PRODUCTS TAB ── -->
+    <div class="tab-panel" id="scan-panel" role="tabpanel">
+      <div id="v-scan" aria-live="polite">
+
+        <!-- Camera selector -->
+        <div class="sc-cam-sel">
+          <select id="sc-cam-select" aria-label="Select camera"></select>
+          <button class="btn btn-dark btn-sm" id="sc-torch-btn" style="display:none">🔦 Flash</button>
+          <button class="btn btn-dark btn-sm" id="sc-cam-start">Start</button>
+          <button class="btn btn-dark btn-sm" id="sc-cam-stop">Stop</button>
+        </div>
+
+        <!-- Camera viewfinder -->
+        <div class="sc-cam-wrap">
+          <video id="sc-video" autoplay muted playsinline></video>
+          <div class="sc-overlay"><div class="sc-finder"></div></div>
+        </div>
+        <div class="sc-status" id="sc-status-msg" aria-live="assertive">Camera not started</div>
+
+        <!-- Manual entry -->
+        <div class="sc-manual">
+          <input type="text" id="sc-manual-input" placeholder="Scan or type barcode…" autocomplete="off" inputmode="text">
+          <button class="btn btn-lime" id="sc-manual-submit">Go</button>
+        </div>
+
+        <!-- Sheet for new barcode -->
+        <div class="sc-sheet" id="sc-new-sheet" style="display:none">
+          <h3 id="sc-sheet-title">New Barcode: <span id="sc-sheet-code" style="color:var(--lime)"></span></h3>
+          <div class="form-row"><label>Product Name</label><input type="text" id="sc-new-name"></div>
+          <div class="form-row"><label>Price (EGP)</label><input type="number" id="sc-new-price" min="0" step="0.01"></div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:4px">— OR link to existing product —</div>
+          <div class="dropdown-search-wrap">
+            <input type="text" id="sc-link-search" placeholder="Search existing products…" autocomplete="off" class="search-box">
+            <div class="dropdown-list" id="sc-link-list"></div>
+          </div>
+          <div id="sc-linked-name" style="font-size:12px;color:var(--lime);min-height:16px"></div>
+          <div class="form-row"><label>Initial Quantity</label><input type="number" id="sc-new-qty" min="1" value="1"></div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-lime btn-sm" id="sc-new-save">Add to Batch</button>
+            <button class="btn btn-dark btn-sm" id="sc-new-cancel">Cancel</button>
+          </div>
+        </div>
+
+        <!-- Batch list -->
+        <div id="sc-batch-wrap" style="display:none">
+          <div class="card-title">Batch Queue</div>
+          <div id="sc-batch-list" style="display:flex;flex-direction:column;gap:6px"></div>
+          <button class="btn btn-lime" id="sc-confirm-btn" style="width:100%;margin-top:12px">✔ Confirm Batch</button>
+        </div>
+
+      </div>
+    </div><!-- /scan-panel -->
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- SETTINGS MODAL -->
+<div class="modal-backdrop" id="settings-modal" role="dialog" aria-modal="true" aria-label="Settings">
+  <div class="modal">
+    <button class="modal-close" id="settings-close" aria-label="Close">✕</button>
+    <h2>⚙️ Settings</h2>
+    <div class="toggle-wrap">
+      <span class="toggle-label">🔒 Lock Store (disable ordering)</span>
+      <label class="toggle" aria-label="Lock store">
+        <input type="checkbox" id="lock-toggle">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+    <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
+      <button class="btn btn-dark" id="settings-logout" style="width:100%">🚪 Sign Out</button>
+    </div>
+  </div>
+</div>
+
+<!-- INVOICE PRINT AREA -->
+<div id="invoice-print-area"></div>
+
+<script type="module">
+// ══════════════════════════════════════════════════════
+//  FIREBASE CONFIG  –  REPLACE WITH YOUR CONFIG
+// ══════════════════════════════════════════════════════
+const firebaseConfig = {
+  apiKey: "AIzaSyBtRCjNPB5y9iuSW2FmyirL_ufxJ8DXfkM",
+  authDomain: "e-com-28d65.firebaseapp.com",
+  databaseURL: "https://e-com-28d65-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "e-com-28d65",
+  storageBucket: "e-com-28d65.firebasestorage.app",
+  messagingSenderId: "742284366006",
+  appId: "1:742284366006:web:7542880d63016211095617"
+};
+const ADMIN_EMAIL = "youssefkhaledyoussef869@gmail.com";
+
+// ══════════════════════════════════════════════════════
+//  FIREBASE IMPORTS
+// ══════════════════════════════════════════════════════
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js';
+import { getAuth, signInWithEmailAndPassword, signOut, updatePassword, EmailAuthProvider, reauthenticateWithCredential } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js';
+import { getDatabase, ref, query, orderByChild, limitToLast, limitToFirst, endBefore, startAt, startAfter, endAt, equalTo, get as firebaseGet, set as firebaseSet, push, update as firebaseUpdate, onValue, runTransaction as firebaseRunTransaction, remove as firebaseRemove } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-database.js';
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+// Cover database reads and writes with the shared transition screen.
+async function trackedDatabaseRequest(request){
+  showLoader();
+  try{return await request();}
+  finally{hideLoader();}
+}
+const get=(...args)=>trackedDatabaseRequest(()=>firebaseGet(...args));
+const set=(...args)=>trackedDatabaseRequest(()=>firebaseSet(...args));
+const update=(...args)=>trackedDatabaseRequest(()=>firebaseUpdate(...args));
+const runTransaction=(...args)=>trackedDatabaseRequest(()=>firebaseRunTransaction(...args));
+const remove=(...args)=>trackedDatabaseRequest(()=>firebaseRemove(...args));
+
+// ══════════════════════════════════════════════════════
+//  UTILITIES
+// ══════════════════════════════════════════════════════
+const esc = s => String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const csvEsc = v => { const s=String(v??''); return /^[=+\-@]/.test(s)?`'${s}`:s; };
+const fmtMoney = n => Number(n||0).toLocaleString('en-EG',{minimumFractionDigits:0,maximumFractionDigits:2})+' EGP';
+const fmtDate = ts => ts ? new Date(ts).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '—';
+const fmtDateShort = ts => ts ? new Date(ts).toLocaleDateString('en-GB',{day:'2-digit',month:'short'}) : '—';
+const todayMidnight = () => { const d=new Date(); d.setHours(0,0,0,0); return d.getTime(); };
+const yesterdayMidnight = () => todayMidnight()-86400000;
+const weekStart = () => { const d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-d.getDay()); return d.getTime(); };
+const monthStart = () => { const d=new Date(); d.setHours(0,0,0,0); d.setDate(1); return d.getTime(); };
+
+let loaderDepth = 0;
+function showLoader(){
+  loaderDepth++;
+  document.getElementById('global-loader').classList.add('show');
+}
+function hideLoader(){
+  loaderDepth = Math.max(0, loaderDepth - 1);
+  if(loaderDepth === 0) document.getElementById('global-loader').classList.remove('show');
+}
+
+function toast(msg,type='info',dur=3200){
+  const wrap=document.getElementById('toast-wrap');
+  const el=document.createElement('div');
+  el.className=`toast ${type}`;
+  el.textContent=msg;
+  wrap.appendChild(el);
+  requestAnimationFrame(()=>{ requestAnimationFrame(()=>{ el.classList.add('show'); }); });
+  setTimeout(()=>{ el.classList.remove('show'); setTimeout(()=>el.remove(),400); },dur);
+}
+
+async function resizeImageToBase64(file, maxPx=800, quality=0.78){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=e=>{
+      const img=new Image();
+      img.onload=()=>{
+        let w=img.width,h=img.height;
+        if(w>maxPx||h>maxPx){const r=Math.min(maxPx/w,maxPx/h);w=Math.round(w*r);h=Math.round(h*r);}
+        const canvas=document.createElement('canvas');
+        canvas.width=w;canvas.height=h;
+        canvas.getContext('2d').drawImage(img,0,0,w,h);
+        resolve(canvas.toDataURL('image/jpeg',quality));
+      };
+      img.onerror=reject;
+      img.src=e.target.result;
+    };
+    reader.onerror=reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+// Web Audio beep
+function playBeep(freq=880,dur=0.18,vol=0.3){
+  try{
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const osc=ctx.createOscillator();
+    const gain=ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.value=freq;
+    gain.gain.setValueAtTime(vol,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+dur);
+    osc.start(); osc.stop(ctx.currentTime+dur);
+  }catch(e){}
+}
+
+// ══════════════════════════════════════════════════════
+//  LOCKOUT
+// ══════════════════════════════════════════════════════
+const LOCKOUT_MAX=5, LOCKOUT_MS=15*60*1000;
+function getLockout(){ return JSON.parse(localStorage.getItem('adminLockout')||'{"count":0,"ts":0}'); }
+function setLockout(o){ localStorage.setItem('adminLockout',JSON.stringify(o)); }
+function isLockedOut(){
+  const l=getLockout();
+  if(l.count>=LOCKOUT_MAX && Date.now()-l.ts<LOCKOUT_MS) return Math.ceil((LOCKOUT_MS-(Date.now()-l.ts))/60000);
+  return 0;
+}
+function recordFailedLogin(){
+  const l=getLockout();
+  if(Date.now()-l.ts>LOCKOUT_MS){ l.count=0; }
+  l.count++; l.ts=Date.now();
+  setLockout(l);
+}
+function clearLockout(){ setLockout({count:0,ts:0}); }
+
+// ══════════════════════════════════════════════════════
+//  LOGIN
+// ══════════════════════════════════════════════════════
+const loginScreen=document.getElementById('login-screen');
+const loginForm=document.getElementById('login-form');
+const loginBtn=document.getElementById('login-btn');
+const loginErr=document.getElementById('login-err');
+const liEmail=document.getElementById('username');
+const liPass=document.getElementById('password');
+
+loginForm.addEventListener('submit', e=>{ e.preventDefault(); doLogin(); });
+
+function mapAuthError(code){
+  const m={
+    'auth/invalid-email':'Invalid email address.',
+    'auth/user-not-found':'No admin account found for this email. Create it in Firebase Console → Authentication.',
+    'auth/wrong-password':'Incorrect password.',
+    'auth/invalid-credential':'Incorrect email or password.',
+    'auth/too-many-requests':'Too many failed attempts. Please wait a few minutes.',
+    'auth/unauthorized-domain':'This domain is not authorized in Firebase Auth → Settings → Authorized domains.',
+    'auth/operation-not-allowed':'Email/Password sign-in is disabled in Firebase Console → Authentication.',
+    'auth/network-request-failed':'Network error. Check your internet connection.'
+  };
+  return m[code] || `Login failed (${code || 'unknown error'}).`;
+}
+
+async function doLogin(){
+  loginErr.textContent='';
+  const mins=isLockedOut();
+  if(mins){ loginErr.textContent=`Too many failed attempts. Wait ${mins} min(s).`; return; }
+  const email=liEmail.value.trim(), pass=liPass.value;
+  if(!loginForm.reportValidity()) return;
+  if(!email||!pass){ loginErr.textContent='Enter admin email and access key.'; return; }
+  loginBtn.disabled=true;
+  showLoader();
+  try{
+    const cred=await signInWithEmailAndPassword(auth,email,pass);
+    if((cred.user.email||'').toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
+      await signOut(auth);
+      loginErr.textContent='Access denied. This account is not authorized.';
+      recordFailedLogin();
+      loginBtn.disabled=false;
+      return;
+    }
+    clearLockout();
+    onAdminSignedIn(cred.user);
+  }catch(e){
+    recordFailedLogin();
+    const rem=LOCKOUT_MAX-getLockout().count;
+    const base=mapAuthError(e.code);
+    loginErr.textContent=rem>0 ? `${base} (${rem} attempt(s) left)` : `Too many failures. Try again in 15 min.`;
+    loginBtn.disabled=false;
+  }finally{
+    hideLoader();
+  }
+}
+
+auth.onAuthStateChanged(async user=>{
+  if(user && (user.email||'').toLowerCase()===ADMIN_EMAIL.toLowerCase()){
+    onAdminSignedIn(user);
+  } else if(user){
+    await signOut(auth);
+  }
+});
+
+// ══════════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════════
+let currentUser=null;
+let allOrders=[]; // local cache
+let oldestOrderAt=null, oldestOrderCode=null;
+let ordersListener=null;
+let currentPeriodDays=30;
+let currentTab='dashboard';
+let productsPage=0, productsPageSize=20, productsCursors=[null], productsSearchTerm='';
+let scanActive=false, scanStream=null, scanLastCode='', scanLastAt=0, scanConsecutive=0;
+let scanBatch={}; // {code:{name,price,pid,qty,isNew,barcode}}
+let scLinkProducts=[]; // list for linking
+let scPendingCode='', scLinkedPid='', scLinkedName='';
+let barcodeCache={}; // barcode→{pid,name,price,stock}
+let torchEnabled=false, torchTrack=null;
+let scanZxingLoaded=false, scanZxingReader=null;
+let scanBatchKey=()=>'adminScanBatch_v1';
+let ordersUnsubMap={};
+
+// ══════════════════════════════════════════════════════
+//  ON SIGNED IN
+// ══════════════════════════════════════════════════════
+let adminInitialized=false;
+function onAdminSignedIn(user){
+  currentUser=user;
+  loginScreen.style.display='none';
+  const app=document.getElementById('app');
+  app.classList.add('visible');
+  if(adminInitialized) return;
+  adminInitialized=true;
+  document.getElementById('greeting-date').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  loadAdminProfile();
+  loadOrdersLive();
+  loadSignups();
+  loadProducts();
+  loadDiscounts();
+  loadLoyaltyConfig();
+  loadStoreSettings();
+  loadComplaints();
+  loadReturns();
+  loadScanBatchFromStorage();
+  attachTabListeners();
+  attachSettingsListeners();
+  attachDashboardListeners();
+  attachOrdersListeners();
+  attachScanListeners();
+}
+
+// ══════════════════════════════════════════════════════
+//  ADMIN PROFILE
+// ══════════════════════════════════════════════════════
+async function loadAdminProfile(){
+  try{
+    const snap=await get(ref(db,'adminProfile'));
+    if(snap.exists()){
+      const p=snap.val();
+      if(p.name) document.getElementById('greeting-text').textContent=`Welcome Back, ${esc(p.name)}!`;
+      if(p.photo) document.getElementById('owner-avatar').src=p.photo;
+      const apn=document.getElementById('ap-name');
+      if(apn) apn.value=p.name||'';
+      const app2=document.getElementById('ap-photo-preview');
+      if(app2&&p.photo){ app2.src=p.photo; app2.style.display='block'; }
+    }
+  }catch(e){}
+}
+
+// ══════════════════════════════════════════════════════
+//  TABS
+// ══════════════════════════════════════════════════════
+function attachTabListeners(){
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const tab=btn.dataset.tab;
+      switchTab(tab);
+    });
+  });
+}
+
+function switchTab(tab){
+  if(currentTab==='scan'&&tab!=='scan') stopCamera();
+  currentTab=tab;
+  document.querySelectorAll('.tab-btn').forEach(b=>{
+    b.classList.toggle('active',b.dataset.tab===tab);
+    b.setAttribute('aria-selected', b.dataset.tab===tab ? 'true':'false');
+  });
+  document.querySelectorAll('.tab-panel').forEach(p=>{
+    p.classList.toggle('active',p.id===tab+'-panel');
+  });
+  if(tab==='scan') initScanTab();
+}
+
+// ══════════════════════════════════════════════════════
+//  SETTINGS MODAL
+// ══════════════════════════════════════════════════════
+function attachSettingsListeners(){
+  document.getElementById('settings-btn').addEventListener('click',()=>{
+    document.getElementById('settings-modal').classList.add('open');
+    loadLockStatus();
+  });
+  document.getElementById('settings-close').addEventListener('click',()=>{
+    document.getElementById('settings-modal').classList.remove('open');
+  });
+  document.getElementById('settings-modal').addEventListener('click',e=>{
+    if(e.target===document.getElementById('settings-modal'))
+      document.getElementById('settings-modal').classList.remove('open');
+  });
+  document.getElementById('settings-logout').addEventListener('click',async()=>{
+    await signOut(auth);
+    location.reload();
+  });
+  document.getElementById('lock-toggle').addEventListener('change',async e=>{
+    try{
+      await set(ref(db,'settings/locked'),e.target.checked);
+      toast(e.target.checked?'Store locked':'Store unlocked','ok');
+    }catch(err){ toast('Failed to update lock','err'); }
+  });
+}
+async function loadLockStatus(){
+  try{
+    const snap=await get(ref(db,'settings/locked'));
+    document.getElementById('lock-toggle').checked=snap.exists()&&snap.val()===true;
+  }catch(e){}
+}
+
+// ══════════════════════════════════════════════════════
+//  ORDERS – LIVE LISTENER
+// ══════════════════════════════════════════════════════
+function loadOrdersLive(){
+  const q=query(ref(db,'orders'),orderByChild('at'),limitToLast(100));
+  if(ordersListener) ordersListener();
+  let firstLoad=true;
+  ordersListener=onValue(q,snap=>{
+    const prev=allOrders.length;
+    allOrders=[];
+    if(snap.exists()){
+      snap.forEach(child=>{ allOrders.push({code:child.key,...child.val()}); });
+      allOrders.sort((a,b)=>(b.at||0)-(a.at||0));
+      if(allOrders.length>0){
+        const oldest=allOrders[allOrders.length-1];
+        oldestOrderAt=oldest.at||0;
+        oldestOrderCode=oldest.code;
+      }
+    }
+    document.getElementById('orders-note').style.display=allOrders.length>0?'block':'none';
+    document.getElementById('orders-note').textContent=`Based on the latest ${allOrders.length} orders loaded.`;
+
+    if(!firstLoad && allOrders.length>prev){
+      const diff=allOrders.length-prev;
+      toast(`🔔 ${diff} new order${diff>1?'s':''}!`,'info',5000);
+      playBeep(880,0.2);
+      playBeep(1200,0.15);
+      if(navigator.vibrate) navigator.vibrate([200,100,200]);
+      const prevTitle=document.title;
+      document.title='🔔 New Order! - Admin';
+      const reset=()=>{ document.title=prevTitle; document.removeEventListener('click',reset); };
+      document.addEventListener('click',reset);
+    }
+    firstLoad=false;
+    updateDashboard();
+    renderOrdersList();
+    updateBellBadge();
+  });
+}
+
+async function loadOlderOrders(){
+  if(!oldestOrderAt) return;
+  const btn=document.getElementById('load-older-btn');
+  btn.disabled=true; btn.textContent='Loading…';
+  try{
+    const q=query(ref(db,'orders'),orderByChild('at'),endBefore(oldestOrderAt,oldestOrderCode),limitToLast(100));
+    const snap=await get(q);
+    if(snap.exists()){
+      let count=0;
+      snap.forEach(child=>{
+        if(!allOrders.find(o=>o.code===child.key)){
+          allOrders.push({code:child.key,...child.val()});
+          count++;
+        }
+      });
+      allOrders.sort((a,b)=>(b.at||0)-(a.at||0));
+      if(allOrders.length>0){
+        const oldest=allOrders[allOrders.length-1];
+        oldestOrderAt=oldest.at||0;
+        oldestOrderCode=oldest.code;
+      }
+      toast(`Loaded ${count} older orders`,'ok');
+      document.getElementById('orders-note').textContent=`Based on the latest ${allOrders.length} orders loaded.`;
+      updateDashboard();
+      renderOrdersList();
+    } else {
+      toast('No older orders found','info');
+    }
+  }catch(e){ toast('Failed to load older orders','err'); }
+  btn.disabled=false; btn.textContent='⬆ Load Older';
+}
+
+function updateBellBadge(){
+  const pending=allOrders.filter(o=>o.status==='placed').length;
+  const badge=document.getElementById('bell-badge');
+  badge.style.display=pending>0?'block':'none';
+  badge.textContent=pending>9?'9+':pending;
+}
+
+// ══════════════════════════════════════════════════════
+//  SIGN-UPS (shallow count + newest 50)
+// ══════════════════════════════════════════════════════
+async function loadSignups(){
+  // Count via shallow
+  try{
+    const token=await currentUser.getIdToken();
+    const dbUrl=firebaseConfig.databaseURL;
+    if(dbUrl){
+      const res=await fetch(`${dbUrl}/signups.json?shallow=true&auth=${token}`);
+      if(res.ok){
+        const data=await res.json();
+        const count=data?Object.keys(data).length:0;
+        document.getElementById('k-signups').textContent=count;
+        document.getElementById('k-signups-sub').textContent=`total (approx)`;
+      }
+    }
+  }catch(e){}
+
+  // Newest 50
+  try{
+    const q=query(ref(db,'signups'),orderByChild('createdAt'),limitToLast(50));
+    const snap=await get(q);
+    const rows=[];
+    if(snap.exists()){
+      snap.forEach(child=>rows.unshift({uid:child.key,...child.val()}));
+    }
+    const tbody=document.getElementById('signups-body');
+    if(rows.length===0){ tbody.innerHTML='<tr><td colspan="3" style="color:var(--muted)">No sign-ups yet</td></tr>'; return; }
+    tbody.innerHTML=rows.map(u=>`
+      <tr>
+        <td style="font-size:12px">${esc(u.email||u.uid)}</td>
+        <td style="font-size:11px;color:var(--muted)">${fmtDate(u.createdAt)}</td>
+        <td>${u.verified||u.emailVerified?'<span style="color:var(--green)">✔</span>':'<span style="color:var(--muted)">—</span>'}</td>
+      </tr>`).join('');
+  }catch(e){}
+}
+
+// ══════════════════════════════════════════════════════
+//  DASHBOARD – ANALYTICS
+// ══════════════════════════════════════════════════════
+
+function filterOrdersByPeriod(orders, days){
+  if(!days) return orders;
+  const cutoff=Date.now()-days*86400000;
+  return orders.filter(o=>(o.at||0)>=cutoff);
+}
+
+function updateDashboard(){
+  const filtered=filterOrdersByPeriod(allOrders,currentPeriodDays);
+  const delivered=filtered.filter(o=>o.status==='delivered');
+  const revenue=delivered.reduce((s,o)=>s+(o.total||0),0);
+  const today=todayMidnight();
+  const todayOrders=filtered.filter(o=>(o.at||0)>=today);
+  const pending=allOrders.filter(o=>o.status==='placed');
+
+  document.getElementById('k-revenue').textContent=fmtMoney(revenue);
+  document.getElementById('k-orders').textContent=filtered.length;
+  document.getElementById('k-today').textContent=todayOrders.length;
+  document.getElementById('k-pending').textContent=pending.length;
+  document.getElementById('k-avg').textContent=fmtMoney(filtered.length>0?revenue/Math.max(1,delivered.length):0);
+
+  // Earnings
+  const yesterday=yesterdayMidnight();
+  const weekS=weekStart(), monthS=monthStart();
+  const earnDay=allOrders.filter(o=>o.status==='delivered'&&(o.at||0)>=today).reduce((s,o)=>s+(o.total||0),0);
+  const earnYest=allOrders.filter(o=>o.status==='delivered'&&(o.at||0)>=yesterday&&(o.at||0)<today).reduce((s,o)=>s+(o.total||0),0);
+  const earnWeek=allOrders.filter(o=>o.status==='delivered'&&(o.at||0)>=weekS).reduce((s,o)=>s+(o.total||0),0);
+  const earnMonth=allOrders.filter(o=>o.status==='delivered'&&(o.at||0)>=monthS).reduce((s,o)=>s+(o.total||0),0);
+  document.getElementById('earn-day').textContent=fmtMoney(earnDay);
+  document.getElementById('earn-yesterday').textContent=fmtMoney(earnYest);
+  document.getElementById('earn-week').textContent=fmtMoney(earnWeek);
+  document.getElementById('earn-month').textContent=fmtMoney(earnMonth);
+
+  drawMonthlyChart(allOrders);
+  drawWeekdayChart(filtered);
+  drawCategoryChart(filtered);
+  renderTopProducts(filtered);
+}
+
+// ══ SVG BAR CHART HELPERS ══
+function svgBar(containerId, labels, series, colors, height=160){
+  const svg=document.getElementById(containerId);
+  if(!svg) return;
+  const W=svg.parentElement.clientWidth||300;
+  const H=height;
+  const PAD={top:20,right:10,bottom:36,left:48};
+  const plotW=W-PAD.left-PAD.right;
+  const plotH=H-PAD.top-PAD.bottom;
+  const n=labels.length;
+  const nSer=series.length;
+  const allVals=series.flatMap(s=>s.data);
+  const maxVal=Math.max(...allVals,1);
+
+  const barGroupW=plotW/n;
+  const barW=Math.max(4,barGroupW/nSer*0.72);
+  const barGap=(barGroupW-barW*nSer)/2;
+
+  let els=[];
+  // Y gridlines
+  for(let i=0;i<=4;i++){
+    const y=PAD.top+plotH*(1-i/4);
+    const val=Math.round(maxVal*i/4);
+    els.push(`<line x1="${PAD.left}" y1="${y}" x2="${PAD.left+plotW}" y2="${y}" stroke="#222" stroke-width="1"/>`);
+    els.push(`<text x="${PAD.left-6}" y="${y+4}" text-anchor="end" fill="#555" font-size="9">${val>=1000?(val/1000).toFixed(0)+'k':val}</text>`);
+  }
+  // Bars
+  series.forEach((ser,si)=>{
+    ser.data.forEach((v,i)=>{
+      const bh=plotH*(v/maxVal);
+      const x=PAD.left+i*barGroupW+barGap+si*barW;
+      const y=PAD.top+plotH-bh;
+      els.push(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" fill="${colors[si]}" rx="2" opacity="0.9"><title>${ser.label}: ${v}</title></rect>`);
+    });
+  });
+  // X labels
+  labels.forEach((l,i)=>{
+    const x=PAD.left+i*barGroupW+barGroupW/2;
+    els.push(`<text x="${x.toFixed(1)}" y="${H-6}" text-anchor="middle" fill="#555" font-size="9">${esc(l)}</text>`);
+  });
+  // Legend
+  series.forEach((ser,si)=>{
+    els.push(`<rect x="${PAD.left+si*80}" y="4" width="10" height="10" fill="${colors[si]}" rx="2"/>`);
+    els.push(`<text x="${PAD.left+si*80+14}" y="13" fill="#888" font-size="9">${esc(ser.label)}</text>`);
+  });
+
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.setAttribute('height',H);
+  svg.innerHTML=els.join('');
+}
+
+function drawMonthlyChart(orders){
+  const months=[];
+  const gained=[], cancelled=[];
+  const now=new Date();
+  for(let i=11;i>=0;i--){
+    const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    const label=d.toLocaleDateString('en-GB',{month:'short',year:'2-digit'});
+    const ms=d.getTime(), me=new Date(d.getFullYear(),d.getMonth()+1,1).getTime();
+    const inMonth=orders.filter(o=>(o.at||0)>=ms&&(o.at||0)<me);
+    months.push(label);
+    gained.push(inMonth.filter(o=>o.status!=='cancelled').length);
+    cancelled.push(inMonth.filter(o=>o.status==='cancelled').length);
+  }
+  svgBar('chart-monthly',months,[{label:'Gained',data:gained},{label:'Cancelled',data:cancelled}],['#c6f432','#ff4d4d'],160);
+}
+
+function drawWeekdayChart(orders){
+  const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const counts=Array(7).fill(0);
+  orders.forEach(o=>{ if(o.at) counts[new Date(o.at).getDay()]+=1; });
+  svgBar('chart-weekday',days,[{label:'Orders',data:counts}],['#c6f432'],140);
+}
+
+function drawCategoryChart(orders){
+  const catMap={};
+  orders.forEach(o=>{
+    if(o.items) Object.values(o.items).forEach(item=>{
+      const cat=item.cat||item.category||'Other';
+      catMap[cat]=(catMap[cat]||0)+1;
+    });
+  });
+  const labels=Object.keys(catMap).slice(0,10);
+  const data=labels.map(k=>catMap[k]);
+  if(labels.length===0){ labels.push('No data'); data.push(0); }
+  svgBar('chart-cat',labels,[{label:'Items',data:data}],['#3b82f6'],140);
+}
+
+function renderTopProducts(orders){
+  const prodMap={};
+  orders.forEach(o=>{
+    if(o.items) Object.values(o.items).forEach(item=>{
+      const pid=item.pid||item.id||item.name;
+      if(!prodMap[pid]) prodMap[pid]={name:item.name||pid,sold:0,revenue:0,stock:item.stock??'?'};
+      prodMap[pid].sold+=(item.qty||1);
+      prodMap[pid].revenue+=(item.price||0)*(item.qty||1);
+    });
+  });
+  const top=Object.values(prodMap).sort((a,b)=>b.sold-a.sold).slice(0,10);
+  const tbody=document.getElementById('top-products-body');
+  if(top.length===0){ tbody.innerHTML='<tr><td colspan="4" style="color:var(--muted)">No data</td></tr>'; return; }
+  tbody.innerHTML=top.map(p=>`
+    <tr>
+      <td style="font-size:12px">${esc(p.name)}</td>
+      <td style="font-size:12px;color:${p.stock===0?'var(--red)':'var(--text)'}">${p.stock}</td>
+      <td style="font-size:12px">${p.sold}</td>
+      <td style="font-size:12px;color:var(--lime)">${fmtMoney(p.revenue)}</td>
+    </tr>`).join('');
+}
+
+// ══════════════════════════════════════════════════════
+//  EXPORT CSV
+// ══════════════════════════════════════════════════════
+function exportCSV(){
+  const rows=[['Code','Customer','Email','Phone','Status','Pay','Total','City','At','Items']];
+  filterOrdersByPeriod(allOrders,currentPeriodDays).forEach(o=>{
+    const items=o.items?Object.values(o.items).map(i=>`${i.name||''} x${i.qty||1}`).join('; '):'';
+    const city=(o.addr&&o.addr.city)||o.city||'';
+    rows.push([o.code,o.name||o.customerName||'',o.email||'',o.phone||'',o.status||'',o.pay||o.payment||'',o.total||0,city,o.at?new Date(o.at).toISOString():'',items].map(csvEsc));
+  });
+  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=`orders_${Date.now()}.csv`;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a); URL.revokeObjectURL(url);
+  toast('CSV exported','ok');
+}
+
+// ══════════════════════════════════════════════════════
+//  PRODUCTS MANAGEMENT
+// ══════════════════════════════════════════════════════
+let productEditKey=null;
+
+function attachDashboardListeners_products(){
+  document.getElementById('add-product-btn').addEventListener('click',()=>{ openProductForm(null); });
+  document.getElementById('pf-cancel-btn').addEventListener('click',()=>{ closeProductForm(); });
+  document.getElementById('pf-save-btn').addEventListener('click',saveProduct);
+  document.getElementById('prepare-search-btn').addEventListener('click',prepareSearch);
+  document.getElementById('pf-img').addEventListener('change',async e=>{
+    const f=e.target.files[0]; if(!f) return;
+    const b64=await resizeImageToBase64(f,800);
+    const prev=document.getElementById('pf-img-preview');
+    prev.src=b64; prev.style.display='block';
+  });
+  document.getElementById('pf-extra-imgs').addEventListener('change',async e=>{
+    const files=[...e.target.files].slice(0,5);
+    const wrap=document.getElementById('pf-extra-preview');
+    wrap.innerHTML='';
+    for(const f of files){
+      const b64=await resizeImageToBase64(f,800);
+      const img=document.createElement('img');
+      img.className='img-preview'; img.src=b64;
+      wrap.appendChild(img);
+    }
+  });
+  document.getElementById('ap-photo').addEventListener('change',async e=>{
+    const f=e.target.files[0]; if(!f) return;
+    const b64=await resizeImageToBase64(f,200,0.85);
+    const prev=document.getElementById('ap-photo-preview');
+    prev.src=b64; prev.style.display='block';
+  });
+  document.getElementById('ap-save-btn').addEventListener('click',saveAdminProfile);
+  document.getElementById('cp-btn').addEventListener('click',changePassword);
+  document.getElementById('st-save-btn').addEventListener('click',saveStoreSettings);
+  document.getElementById('loy-save-btn').addEventListener('click',saveLoyaltyConfig);
+  document.getElementById('add-discount-btn').addEventListener('click',()=>{ document.getElementById('discount-form').style.display='block'; });
+  document.getElementById('dc-cancel-btn').addEventListener('click',()=>{ document.getElementById('discount-form').style.display='none'; clearDiscountForm(); });
+  document.getElementById('dc-save-btn').addEventListener('click',saveDiscount);
+  document.getElementById('prod-prev-btn').addEventListener('click',()=>{ if(productsPage>0){ productsPage--; loadProducts(); } });
+  document.getElementById('prod-next-btn').addEventListener('click',()=>{ productsPage++; loadProducts(); });
+
+  let searchTimer;
+  document.getElementById('product-search').addEventListener('input',e=>{
+    clearTimeout(searchTimer);
+    searchTimer=setTimeout(()=>{
+      productsSearchTerm=e.target.value.trim().toLowerCase();
+      productsPage=0;
+      productsCursors=[null];
+      loadProducts();
+    },350);
+  });
+}
+
+function openProductForm(key){
+  productEditKey=key;
+  document.getElementById('product-form-wrap').style.display='block';
+  document.getElementById('pf-title').textContent=key?'Edit Product':'Add Product';
+  document.getElementById('pf-err').textContent='';
+  if(!key){
+    document.getElementById('pf-name').value='';
+    document.getElementById('pf-price').value='';
+    document.getElementById('pf-stock').value='';
+    document.getElementById('pf-cat').value='';
+    document.getElementById('pf-desc').value='';
+    document.getElementById('pf-barcode').value='';
+    document.getElementById('pf-soldout').checked=false;
+    document.getElementById('pf-img-preview').style.display='none';
+    document.getElementById('pf-extra-preview').innerHTML='';
+  }
+  document.getElementById('product-form-wrap').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function closeProductForm(){
+  document.getElementById('product-form-wrap').style.display='none';
+  productEditKey=null;
+}
+
+async function loadProducts(){
+  const tbody=document.getElementById('products-body');
+  tbody.innerHTML='<tr><td colspan="5"><span class="spinner"></span> Loading…</td></tr>';
+
+  try{
+    let q;
+    const cursor=productsCursors[productsPage];
+
+    if(productsSearchTerm){
+      q=query(ref(db,'products'),orderByChild('nameLower'),startAt(productsSearchTerm),endAt(productsSearchTerm+'\uf8ff'),limitToFirst(productsPageSize+1));
+    } else if(cursor){
+      q=query(ref(db,'products'),orderByChild('nameLower'),startAfter(cursor),limitToFirst(productsPageSize+1));
+    } else {
+      q=query(ref(db,'products'),orderByChild('nameLower'),limitToFirst(productsPageSize+1));
+    }
+
+    const snap=await get(q);
+    const rows=[];
+    if(snap.exists()) snap.forEach(c=>rows.push({pid:c.key,...c.val()}));
+
+    const hasNext=rows.length>productsPageSize;
+    if(hasNext) rows.pop();
+
+    document.getElementById('prod-prev-btn').disabled=productsPage===0;
+    document.getElementById('prod-next-btn').disabled=!hasNext;
+
+    if(hasNext && productsCursors.length<=productsPage+1){
+      productsCursors.push(rows[rows.length-1].nameLower||rows[rows.length-1].name||'');
+    }
+    document.getElementById('prod-pag-info').textContent=`Page ${productsPage+1}`;
+
+    if(rows.length===0){ tbody.innerHTML='<tr><td colspan="5" style="color:var(--muted)">No products</td></tr>'; return; }
+    tbody.innerHTML=rows.map(p=>`
+      <tr>
+        <td>
+          ${(p.img||p.image)?`<img src="${esc(p.img||p.image)}" style="width:32px;height:32px;object-fit:cover;border-radius:6px;margin-right:6px;vertical-align:middle" alt="">`:``}
+          <span style="font-size:12px">${esc(p.name||'')}</span>
+          ${p.soldOut?'<span class="badge badge-cancelled" style="margin-left:4px">sold out</span>':''}
+        </td>
+        <td style="font-size:12px">${fmtMoney(p.price||0)}</td>
+        <td style="font-size:12px;color:${(p.stock||0)===0?'var(--red)':'var(--text)'}">${p.stock??0}</td>
+        <td style="font-size:11px;color:var(--muted)">${esc(p.cat||p.category||'')}</td>
+        <td>
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            <button class="btn btn-dark btn-xs" onclick="window._editProduct('${esc(p.pid)}')">Edit</button>
+            <button class="btn btn-red btn-xs" onclick="window._deleteProduct('${esc(p.pid)}','${esc(p.name||'')}')">Del</button>
+          </div>
+        </td>
+      </tr>`).join('');
+  }catch(e){ tbody.innerHTML=`<tr><td colspan="5" style="color:var(--red)">Error: ${esc(e.message)}</td></tr>`; }
+}
+
+window._editProduct=async function(pid){
+  showLoader();
+  try{
+    const snap=await get(ref(db,`products/${pid}`));
+    if(!snap.exists()) return toast('Product not found','err');
+    const p=snap.val();
+    openProductForm(pid);
+    document.getElementById('pf-name').value=p.name||'';
+    document.getElementById('pf-price').value=p.price||'';
+    document.getElementById('pf-stock').value=p.stock||'';
+    document.getElementById('pf-cat').value=p.cat||p.category||'';
+    document.getElementById('pf-desc').value=p.desc||p.description||'';
+    document.getElementById('pf-barcode').value=p.barcode||'';
+    document.getElementById('pf-soldout').checked=!!p.soldOut;
+    const imgVal=p.img||p.image;
+    if(imgVal){
+      const prev=document.getElementById('pf-img-preview');
+      prev.src=imgVal; prev.style.display='block';
+    }
+  }catch(e){ toast('Failed to load product','err'); }
+  finally{ hideLoader(); }
+};
+
+window._deleteProduct=async function(pid,name){
+  if(!confirm(`Delete product "${name}"?`)) return;
+  showLoader();
+  try{
+    await remove(ref(db,`products/${pid}`));
+    toast('Product deleted','ok');
+    loadProducts();
+    updateCatsMeta();
+  }catch(e){ toast('Failed to delete','err'); }
+  finally{ hideLoader(); }
+};
+
+async function saveProduct(){
+  const errEl=document.getElementById('pf-err');
+  errEl.textContent='';
+  const name=document.getElementById('pf-name').value.trim();
+  const price=parseFloat(document.getElementById('pf-price').value)||0;
+  const stock=parseInt(document.getElementById('pf-stock').value)||0;
+  const cat=document.getElementById('pf-cat').value.trim();
+  const desc=document.getElementById('pf-desc').value.trim();
+  const barcode=document.getElementById('pf-barcode').value.trim();
+  const soldOut=document.getElementById('pf-soldout').checked;
+
+  if(!name){ errEl.textContent='Name is required'; return; }
+
+  const saveBtn=document.getElementById('pf-save-btn');
+  saveBtn.disabled=true; saveBtn.textContent='Saving…';
+  showLoader();
+
+  try{
+    let imageB64=null;
+    const imgFile=document.getElementById('pf-img').files[0];
+    if(imgFile) imageB64=await resizeImageToBase64(imgFile,800);
+    else if(productEditKey){
+      const snap=await get(ref(db,`products/${productEditKey}`));
+      if(snap.exists()){ const pv=snap.val(); imageB64=pv.img||pv.image||null; }
+    }
+
+    const data={
+      name, nameLower:name.toLowerCase(), price, stock,
+      cat, desc, soldOut,
+      at:Date.now()
+    };
+    if(barcode) data.barcode=barcode;
+    if(imageB64) data.img=imageB64;
+
+    let pid=productEditKey;
+    if(pid){
+      await update(ref(db,`products/${pid}`),data);
+    } else {
+      const newRef=push(ref(db,'products'));
+      pid=newRef.key;
+      await set(newRef,data);
+    }
+
+    // Extra images
+    const extraFiles=[...document.getElementById('pf-extra-imgs').files].slice(0,5);
+    for(let i=0;i<extraFiles.length;i++){
+      const b64=await resizeImageToBase64(extraFiles[i],800);
+      await set(ref(db,`productImages/${pid}/${i}`),b64);
+    }
+
+    await updateCatsMeta();
+    toast(productEditKey?'Product updated':'Product added','ok');
+    closeProductForm();
+    loadProducts();
+  }catch(e){ errEl.textContent='Error: '+e.message; }
+  finally{ hideLoader(); }
+  saveBtn.disabled=false; saveBtn.textContent='Save Product';
+}
+
+async function updateCatsMeta(){
+  try{
+    const snap=await get(ref(db,'products'));
+    const cats=new Set();
+    if(snap.exists()) snap.forEach(c=>{ const v=c.val(); if(v.cat||v.category) cats.add(v.cat||v.category); });
+    await set(ref(db,'meta/cats'),[...cats].sort());
+  }catch(e){}
+}
+
+async function prepareSearch(){
+  const btn=document.getElementById('prepare-search-btn');
+  btn.disabled=true; btn.textContent='Working…';
+  try{
+    const snap=await get(ref(db,'products'));
+    if(!snap.exists()){ toast('No products','info'); btn.disabled=false; btn.textContent='🔧 Prepare Search'; return; }
+    const updates={}, cats=new Set();
+    snap.forEach(c=>{
+      const p=c.val();
+      if(!p.nameLower) updates[`products/${c.key}/nameLower`]=(p.name||'').toLowerCase();
+      if(p.cat||p.category) cats.add(p.cat||p.category);
+    });
+    updates['meta/cats']=[...cats].sort();
+    if(Object.keys(updates).length>1){
+      await update(ref(db),updates);
+      toast('Search data prepared!','ok');
+    } else {
+      toast('All products already have search data','info');
+    }
+  }catch(e){ toast('Error: '+e.message,'err'); }
+  btn.disabled=false; btn.textContent='🔧 Prepare Search';
+}
+
+// ══════════════════════════════════════════════════════
+//  DISCOUNTS
+// ══════════════════════════════════════════════════════
+async function loadDiscounts(){
+  const tbody=document.getElementById('discounts-body');
+  try{
+    const snap=await get(ref(db,'discounts'));
+    const rows=[];
+    if(snap.exists()) snap.forEach(c=>rows.push({id:c.key,...c.val()}));
+    if(rows.length===0){ tbody.innerHTML='<tr><td colspan="4" style="color:var(--muted)">No discounts</td></tr>'; return; }
+    tbody.innerHTML=rows.map(d=>{
+      const expStr=d.expiresAt?fmtDateShort(d.expiresAt):(d.expiry||'—');
+      return `
+      <tr>
+        <td style="font-weight:700;color:var(--lime)">${esc(d.id)}</td>
+        <td>${esc(d.percent||d.pct||0)}%</td>
+        <td style="font-size:11px;color:var(--muted)">${esc(expStr)}</td>
+        <td><button class="btn btn-red btn-xs" onclick="window._deleteDiscount('${esc(d.id)}')">Del</button></td>
+      </tr>`;
+    }).join('');
+  }catch(e){ tbody.innerHTML=`<tr><td colspan="4" style="color:var(--red)">Error</td></tr>`; }
+}
+window._deleteDiscount=async function(id){
+  if(!confirm(`Delete discount "${id}"?`)) return;
+  showLoader();
+  try{ await remove(ref(db,`discounts/${id}`)); toast('Deleted','ok'); loadDiscounts(); }
+  catch(e){ toast('Failed','err'); }
+  finally{ hideLoader(); }
+};
+function clearDiscountForm(){
+  document.getElementById('dc-name').value='';
+  document.getElementById('dc-pct').value='';
+  document.getElementById('dc-expiry').value='';
+}
+async function saveDiscount(){
+  const name=document.getElementById('dc-name').value.trim().toUpperCase();
+  const pct=parseInt(document.getElementById('dc-pct').value)||0;
+  const expiry=document.getElementById('dc-expiry').value;
+  if(!name||pct<1||pct>100){ toast('Invalid discount data','err'); return; }
+  const expiresAt = expiry ? new Date(expiry + 'T23:59:59').getTime() : (Date.now() + 365 * 86400000);
+  showLoader();
+  try{
+    await set(ref(db,`discounts/${name}`),{code:name,percent:pct,active:true,createdAt:Date.now(),expiresAt});
+    toast('Discount saved','ok');
+    document.getElementById('discount-form').style.display='none';
+    clearDiscountForm();
+    loadDiscounts();
+  }catch(e){ toast('Failed: '+e.message,'err'); }
+  finally{ hideLoader(); }
+}
+
+// ══════════════════════════════════════════════════════
+//  LOYALTY CONFIG
+// ══════════════════════════════════════════════════════
+async function loadLoyaltyConfig(){
+  try{
+    const snap=await get(ref(db,'dot/config'));
+    if(snap.exists()){
+      const c=snap.val();
+      document.getElementById('loy-a').value=c.a||'';
+      document.getElementById('loy-ap').value=c.ap||'';
+      document.getElementById('loy-b').value=c.b||'';
+      document.getElementById('loy-bp').value=c.bp||'';
+      document.getElementById('loy-days').value=c.days||'';
+    }
+  }catch(e){}
+}
+async function saveLoyaltyConfig(){
+  const errEl=document.getElementById('loy-err');
+  errEl.textContent='';
+  const a=parseInt(document.getElementById('loy-a').value)||0;
+  const ap=parseInt(document.getElementById('loy-ap').value)||0;
+  const b=parseInt(document.getElementById('loy-b').value)||0;
+  const bp=parseInt(document.getElementById('loy-bp').value)||0;
+  const days=parseInt(document.getElementById('loy-days').value)||0;
+  if(a<=0||b<=0||a>=b){ errEl.textContent='Tier A stamps must be less than Tier B'; return; }
+  if(ap<1||ap>100||bp<1||bp>100){ errEl.textContent='Percent must be 1–100'; return; }
+  if(days<1){ errEl.textContent='Expiry days must be positive'; return; }
+  try{
+    await set(ref(db,'dot/config'),{a,ap,b,bp,days});
+    toast('Loyalty config saved','ok');
+  }catch(e){ errEl.textContent='Failed: '+e.message; }
+}
+
+// ══════════════════════════════════════════════════════
+//  STORE SETTINGS
+// ══════════════════════════════════════════════════════
+async function loadStoreSettings(){
+  try{
+    const snap=await get(ref(db,'settings'));
+    if(snap.exists()){
+      const s=snap.val();
+      document.getElementById('st-wallet').value=s.wallet||'';
+      document.getElementById('st-phone').value=s.phone||'';
+      document.getElementById('st-mail').value=s.mail||'';
+      document.getElementById('st-otpurl').value=s.otpUrl||'';
+      document.getElementById('st-notifyurl').value=s.notifyUrl||'';
+      document.getElementById('st-policy').value=s.policy||'';
+      document.getElementById('st-ship-cg').value=s.shippingCairo ?? s.shipping?.cairo ?? '';
+      document.getElementById('st-ship-other').value=s.shippingOther ?? s.shipping?.other ?? '';
+      document.getElementById('st-ship-free').value=s.freeShippingThreshold ?? s.shipping?.free ?? '';
+    }
+  }catch(e){}
+}
+async function saveStoreSettings(){
+  const errEl=document.getElementById('st-err');
+  errEl.textContent='';
+  showLoader();
+  try{
+    const data={
+      wallet:document.getElementById('st-wallet').value.trim(),
+      phone:document.getElementById('st-phone').value.trim(),
+      mail:document.getElementById('st-mail').value.trim(),
+      otpUrl:document.getElementById('st-otpurl').value.trim(),
+      notifyUrl:document.getElementById('st-notifyurl').value.trim(),
+      policy:document.getElementById('st-policy').value.trim(),
+      shippingCairo:parseFloat(document.getElementById('st-ship-cg').value)||0,
+      shippingOther:parseFloat(document.getElementById('st-ship-other').value)||0,
+      freeShippingThreshold:parseFloat(document.getElementById('st-ship-free').value)||0
+    };
+    await update(ref(db,'settings'),data);
+    toast('Store settings saved','ok');
+  }catch(e){ errEl.textContent='Failed: '+e.message; }
+  finally{ hideLoader(); }
+}
+
+async function saveAdminProfile(){
+  const name=document.getElementById('ap-name').value.trim();
+  let photo=null;
+  const f=document.getElementById('ap-photo').files[0];
+  if(f) photo=await resizeImageToBase64(f,200,0.85);
+  const data={name};
+  if(photo) data.photo=photo;
+  showLoader();
+  try{
+    await update(ref(db,'adminProfile'),data);
+    if(name) document.getElementById('greeting-text').textContent=`Welcome Back, ${esc(name)}!`;
+    if(photo) document.getElementById('owner-avatar').src=photo;
+    toast('Profile saved','ok');
+  }catch(e){ toast('Failed: '+e.message,'err'); }
+  finally{ hideLoader(); }
+}
+
+async function changePassword(){
+  const errEl=document.getElementById('cp-err');
+  errEl.textContent='';
+  const cur=document.getElementById('cp-current').value;
+  const nw=document.getElementById('cp-new').value;
+  const conf=document.getElementById('cp-confirm').value;
+  if(!cur||!nw||!conf){ errEl.textContent='All fields required'; return; }
+  if(nw!==conf){ errEl.textContent='Passwords do not match'; return; }
+  if(nw.length<6){ errEl.textContent='Min 6 characters'; return; }
+  try{
+    const cred=EmailAuthProvider.credential(currentUser.email,cur);
+    await reauthenticateWithCredential(currentUser,cred);
+    await updatePassword(currentUser,nw);
+    toast('Password changed','ok');
+    document.getElementById('cp-current').value='';
+    document.getElementById('cp-new').value='';
+    document.getElementById('cp-confirm').value='';
+  }catch(e){ errEl.textContent='Failed: '+e.message; }
+}
+
+// ══════════════════════════════════════════════════════
+//  ORDERS TAB
+// ══════════════════════════════════════════════════════
+function attachOrdersListeners(){
+  let searchTimer;
+  document.getElementById('ord-search').addEventListener('input',()=>{ clearTimeout(searchTimer); searchTimer=setTimeout(renderOrdersList,250); });
+  document.getElementById('ord-status-filter').addEventListener('change',renderOrdersList);
+  document.getElementById('bell-btn').addEventListener('click',()=>{ switchTab('orders'); document.title='Admin Dashboard'; });
+}
+
+function renderOrdersList(){
+  const search=document.getElementById('ord-search').value.trim().toLowerCase();
+  const statusF=document.getElementById('ord-status-filter').value;
+  let orders=[...allOrders];
+  if(statusF) orders=orders.filter(o=>o.status===statusF);
+  if(search) orders=orders.filter(o=>
+    (o.code||'').toLowerCase().includes(search)||
+    (o.name||o.customerName||'').toLowerCase().includes(search)||
+    (o.phone||'').includes(search)
+  );
+  const list=document.getElementById('orders-list');
+  if(orders.length===0){ list.innerHTML='<div style="color:var(--muted);font-size:13px;text-align:center;padding:20px">No orders found</div>'; return; }
+  list.innerHTML=orders.map(o=>renderOrderCard(o)).join('');
+}
+
+const STATUS_FLOW=['placed','confirmed','shipped','out','delivered'];
+
+function renderOrderCard(o){
+  const code=o.code||'';
+  const items=o.items?Object.values(o.items).map(i=>`${esc(i.name||'')} x${i.qty||1}`).join(', '):'';
+  const nextStatus=STATUS_FLOW[STATUS_FLOW.indexOf(o.status)+1];
+  const canAdvance=nextStatus&&o.status!=='cancelled'&&o.status!=='delivered';
+  const statusBadge=`<span class="badge badge-${esc(o.status||'placed')}">${esc(o.status||'placed')}</span>`;
+
+  return `<div class="order-card" id="ocard-${esc(code)}">
+    <div class="order-head">
+      <span class="order-code">#${esc(code)}</span>
+      ${statusBadge}
+      <span class="order-meta">${fmtDate(o.at)}</span>
+    </div>
+    <div style="font-size:13px;font-weight:600">${esc(o.name||o.customerName||'Unknown')}</div>
+    <div class="order-meta">${esc(o.phone||'')} · ${esc((o.addr&&o.addr.city)||o.city||'')} · ${fmtMoney(o.total||0)}</div>
+    ${o.proof?`<div style="margin:4px 0"><a href="${esc(o.proof)}" target="_blank" rel="noopener" style="font-size:11px;color:var(--lime)">📎 View payment proof</a></div>`:''}
+    <div class="order-items">${items}</div>
+    <div class="order-actions">
+      ${canAdvance?`<button class="btn btn-lime btn-xs" onclick="window._advanceOrder('${esc(code)}','${esc(o.uid||'')}','${esc(nextStatus)}')">→ ${esc(nextStatus)}</button>`:''}
+      ${o.status!=='cancelled'&&o.status!=='delivered'?`<button class="btn btn-red btn-xs" onclick="window._cancelOrder('${esc(code)}','${esc(o.uid||'')}')">Cancel</button>`:''}
+      <button class="btn btn-dark btn-xs" onclick="window._printInvoice('${esc(code)}')">🖨 Invoice</button>
+      <button class="btn btn-red btn-xs" onclick="window._deleteOrder('${esc(code)}','${esc(o.uid||'')}')">🗑</button>
+    </div>
+  </div>`;
+}
+
+async function updateOrderStatus(code, uid, newStatus){
+  const o = allOrders.find(x => x.code === code);
+  const updates = {};
+  updates[`orders/${code}/status`] = newStatus;
+
+  const [trSnap, moSnap] = await Promise.all([
+    get(ref(db, `tracking/${code}`)).catch(() => null),
+    uid ? get(ref(db, `myOrders/${uid}/${code}`)).catch(() => null) : Promise.resolve(null)
+  ]);
+
+  if(trSnap && trSnap.exists()){
+    updates[`tracking/${code}/status`] = newStatus;
+  } else if(o){
+    const trItems = o.items ? Object.values(o.items).map(i => ({ name: i.name || '', price: Number(i.price) || 0, qty: Number(i.qty) || 1 })) : [];
+    updates[`tracking/${code}`] = {
+      code,
+      status: newStatus,
+      total: Number(o.total) || 0,
+      at: o.at || Date.now(),
+      items: trItems
+    };
+  }
+
+  if(uid){
+    if(moSnap && moSnap.exists()){
+      updates[`myOrders/${uid}/${code}/status`] = newStatus;
+    } else if(o){
+      updates[`myOrders/${uid}/${code}`] = {
+        at: o.at || Date.now(),
+        total: Number(o.total) || 0,
+        status: newStatus
+      };
+    }
+  }
+
+  await update(ref(db), updates);
+}
+
+window._advanceOrder=async function(code,uid,newStatus){
+  showLoader();
+  try{
+    await updateOrderStatus(code, uid, newStatus);
+    if(newStatus==='delivered' && uid){
+      await awardLoyaltyStamp(code,uid);
+    }
+    toast(`Order #${code} → ${newStatus}`,'ok');
+  }catch(e){ toast('Failed: '+e.message,'err'); }
+  finally{ hideLoader(); }
+};
+
+window._cancelOrder=async function(code,uid){
+  if(!confirm(`Cancel order #${code}?`)) return;
+  showLoader();
+  try{
+    await updateOrderStatus(code, uid, 'cancelled');
+    toast('Order cancelled','ok');
+  }catch(e){ toast('Failed: '+e.message,'err'); }
+  finally{ hideLoader(); }
+};
+
+window._deleteOrder=async function(code,uid){
+  if(!confirm(`Permanently delete order #${code}?`)) return;
+  try{
+    const updates={};
+    updates[`orders/${code}`]=null;
+    if(uid){ updates[`myOrders/${uid}/${code}`]=null; updates[`tracking/${code}`]=null; }
+    await update(ref(db),updates);
+    toast('Order deleted','ok');
+  }catch(e){ toast('Failed','err'); }
+};
+
+window._printInvoice=function(code){
+  const o=allOrders.find(x=>x.code===code);
+  if(!o){ toast('Order not found','err'); return; }
+  const items=o.items?Object.values(o.items).map(i=>`
+    <tr>
+      <td style="padding:6px 8px">${esc(i.name||'')}</td>
+      <td style="padding:6px 8px;text-align:center">${i.qty||1}</td>
+      <td style="padding:6px 8px;text-align:right">${fmtMoney((i.price||0)*(i.qty||1))}</td>
+    </tr>`).join(''):'';
+  const area=document.getElementById('invoice-print-area');
+  const a=o.addr||{};
+  const addrStr=typeof o.address==='string'?o.address:[a.street,a.bName,a.bNo&&('Bldg '+a.bNo),a.floor&&('Floor '+a.floor),a.apt&&('Apt '+a.apt),a.area,a.city].filter(Boolean).join(', ');
+  area.innerHTML=`
+    <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:24px">
+      <h2 style="color:#111;font-size:20px">Invoice</h2>
+      <p style="color:#555">Order #${esc(code)}</p>
+      <p style="color:#555">Date: ${fmtDate(o.at)}</p>
+      <hr>
+      <p><strong>Customer:</strong> ${esc(o.name||o.customerName||'')}</p>
+      ${o.email?`<p><strong>Email:</strong> ${esc(o.email)}</p>`:''}
+      <p><strong>Phone:</strong> ${esc(o.phone||'')}</p>
+      <p><strong>City:</strong> ${esc(a.city||o.city||'')}</p>
+      <p><strong>Address:</strong> ${esc(addrStr)}</p>
+      <hr>
+      <table style="width:100%;border-collapse:collapse">
+        <thead><tr style="background:#f5f5f5"><th style="padding:6px 8px;text-align:left">Item</th><th style="padding:6px 8px">Qty</th><th style="padding:6px 8px;text-align:right">Total</th></tr></thead>
+        <tbody>${items}</tbody>
+      </table>
+      <hr>
+      <p style="text-align:right;font-size:16px"><strong>Total: ${fmtMoney(o.total||0)}</strong></p>
+      <p style="color:#555;font-size:12px">Status: ${esc(o.status||'')}</p>
+    </div>`;
+  area.style.display='block';
+  window.print();
+  area.style.display='none';
+};
+
+// Loyalty stamp
+async function awardLoyaltyStamp(code,uid){
+  if(!uid||!code) return;
+  const awardedRef=ref(db,`dot/awarded/${code}`);
+  try{
+    const tx=await runTransaction(awardedRef,current=>{
+      if(current!==null) return; // already awarded – abort
+      return true;
+    });
+    if(!tx.committed) return;
+    // Transaction committed → award stamp
+    const cardRef=ref(db,`dot/cards/${uid}`);
+    const configSnap=await get(ref(db,'dot/config'));
+    const config=configSnap.exists()?configSnap.val():{a:5,ap:10,b:10,bp:20,days:90};
+    await runTransaction(cardRef,card=>{
+      if(card===null) card={stamps:0};
+      card.stamps=(card.stamps||0)+1;
+      card.updatedAt=Date.now();
+      return card;
+    });
+    // Check threshold & create reward code
+    const cardSnap=await get(cardRef);
+    if(cardSnap.exists()){
+      const card=cardSnap.val();
+      const stamps=card.stamps||0;
+      let reward=null;
+      if(stamps>=config.b) reward={percent:config.bp,tier:'B'};
+      else if(stamps>=config.a) reward={percent:config.ap,tier:'A'};
+      if(reward){
+        const now=Date.now();
+        const expiresAt=now + ((config.days||90)*86400000);
+        const rCode=`LOYAL${uid.slice(-4).toUpperCase()}${now.toString(36).toUpperCase()}`;
+        await set(ref(db,`discounts/${rCode}`),{code:rCode,percent:reward.percent,createdAt:now,expiresAt});
+        await set(ref(db,`dot/cards/${uid}/rewards/${rCode}`),{code:rCode,percent:reward.percent,at:now,expiresAt});
+        if(stamps>=config.b){
+          await update(cardRef,{stamps:0,updatedAt:now});
+        }
+        toast(`Loyalty reward ${rCode} (${reward.percent}%) issued!`,'ok',5000);
+      }
+    }
+  }catch(e){}
+}
+
+// Complaints
+async function loadComplaints(){
+  const wrap=document.getElementById('complaints-list');
+  try{
+    const snap=await get(ref(db,'complaints'));
+    if(!snap.exists()){ wrap.innerHTML='<div style="color:var(--muted);font-size:13px">No complaints</div>'; return; }
+    const items=[];
+    snap.forEach(c=>items.unshift({id:c.key,...c.val()}));
+    wrap.innerHTML=items.map(c=>`
+      <div class="complaint-card">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px">
+          <span style="font-weight:700;color:var(--lime)">#${esc(c.code||c.orderCode||c.id)}</span>
+          <span style="font-size:11px;color:var(--muted)">${fmtDate(c.at)}</span>
+        </div>
+        <div style="font-size:12px">${esc(c.name||'')}${c.phone?' · '+esc(c.phone):''}${c.email?' · '+esc(c.email):''}</div>
+        <div style="font-size:13px;color:#ccc">${esc(c.msg||c.message||c.text||'')}</div>
+        <button class="btn btn-red btn-xs" style="align-self:flex-start" onclick="window._deleteComplaint('${esc(c.id)}')">Remove</button>
+      </div>`).join('');
+  }catch(e){ wrap.innerHTML='<div style="color:var(--muted)">Failed to load</div>'; }
+}
+window._deleteComplaint=async function(id){
+  if(!confirm('Remove complaint?')) return;
+  try{ await remove(ref(db,`complaints/${id}`)); toast('Removed','ok'); loadComplaints(); }
+  catch(e){ toast('Failed','err'); }
+};
+
+// Returns
+async function loadReturns(){
+  const wrap=document.getElementById('returns-list');
+  try{
+    const snap=await get(ref(db,'returns'));
+    if(!snap.exists()){ wrap.innerHTML='<div style="color:var(--muted);font-size:13px">No return requests</div>'; return; }
+    const items=[];
+    snap.forEach(c=>items.unshift({id:c.key,...c.val()}));
+    wrap.innerHTML=items.map(r=>`
+      <div class="complaint-card">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px">
+          <span style="font-weight:700;color:var(--orange)">#${esc(r.id)}</span>
+          <span class="badge badge-return">${esc(r.status||'requested')}</span>
+          <span style="font-size:11px;color:var(--muted)">${fmtDate(r.at)}</span>
+        </div>
+        <div style="font-size:12px">${esc(r.email||r.uid||'')}</div>
+        <div style="font-size:13px;color:#ccc">${esc(r.reason||r.message||'')}</div>
+        ${(r.status||'requested')==='requested'?`<div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn btn-lime btn-xs" onclick="window._approveReturn('${esc(r.id)}')">Approve</button>
+          <button class="btn btn-red btn-xs" onclick="window._denyReturn('${esc(r.id)}')">Reject</button>
+        </div>`:''}
+      </div>`).join('');
+  }catch(e){ wrap.innerHTML='<div style="color:var(--muted)">Failed to load</div>'; }
+}
+window._approveReturn=async function(id){
+  try{
+    await update(ref(db,`returns/${id}`),{status:'approved'});
+    toast('Return approved','ok'); loadReturns();
+  }catch(e){ toast('Failed','err'); }
+};
+window._denyReturn=async function(id){
+  try{
+    await update(ref(db,`returns/${id}`),{status:'rejected'});
+    toast('Return rejected','ok'); loadReturns();
+  }catch(e){ toast('Failed','err'); }
+};
+
+// ══════════════════════════════════════════════════════
+//  SCAN PRODUCTS TAB
+// ══════════════════════════════════════════════════════
+let scanDetector=null; // BarcodeDetector or null
+let scanAnimFrame=null;
+let zxingReader=null;
+let lastKnownCamId=localStorage.getItem('adminScanCam')||'back';
+let scanBatchStorage=[];
+
+function loadScanBatchFromStorage(){
+  try{ scanBatch=JSON.parse(localStorage.getItem(scanBatchKey())||'{}'); renderScanBatch(); }
+  catch(e){ scanBatch={}; }
+}
+function saveScanBatch(){ localStorage.setItem(scanBatchKey(),JSON.stringify(scanBatch)); }
+
+function attachScanListeners(){
+  document.getElementById('sc-cam-start').addEventListener('click',startCamera);
+  document.getElementById('sc-cam-stop').addEventListener('click',stopCamera);
+  document.getElementById('sc-manual-submit').addEventListener('click',()=>{ const v=document.getElementById('sc-manual-input').value.trim(); if(v){ handleBarcode(v); document.getElementById('sc-manual-input').value=''; } });
+  document.getElementById('sc-manual-input').addEventListener('keydown',e=>{ if(e.key==='Enter'){ const v=e.target.value.trim(); if(v){ handleBarcode(v); e.target.value=''; } } });
+  document.getElementById('sc-new-save').addEventListener('click',addBatchFromSheet);
+  document.getElementById('sc-new-cancel').addEventListener('click',()=>{ document.getElementById('sc-new-sheet').style.display='none'; scPendingCode=''; scLinkedPid=''; scLinkedName=''; });
+  document.getElementById('sc-confirm-btn').addEventListener('click',confirmScanBatch);
+  document.getElementById('sc-torch-btn').addEventListener('click',toggleTorch);
+
+  // Link search
+  let linkTimer;
+  document.getElementById('sc-link-search').addEventListener('input',e=>{
+    clearTimeout(linkTimer); scLinkedPid=''; scLinkedName='';
+    document.getElementById('sc-linked-name').textContent='';
+    linkTimer=setTimeout(()=>searchLinkProducts(e.target.value.trim()),300);
+  });
+}
+
+async function initScanTab(){
+  await enumCameras();
+}
+
+async function enumCameras(){
+  const sel=document.getElementById('sc-cam-select');
+  sel.innerHTML='<option value="back">Back camera (auto)</option><option value="front">Front camera</option>';
+  try{
+    const devices=await navigator.mediaDevices.enumerateDevices();
+    devices.filter(d=>d.kind==='videoinput').forEach(d=>{
+      if(!d.deviceId) return;
+      const opt=document.createElement('option');
+      opt.value=d.deviceId;
+      opt.textContent=d.label||`Camera ${d.deviceId.slice(0,8)}`;
+      sel.appendChild(opt);
+    });
+  }catch(e){}
+  sel.value=lastKnownCamId;
+  sel.addEventListener('change',()=>{ lastKnownCamId=sel.value; localStorage.setItem('adminScanCam',lastKnownCamId); if(scanStream) startCamera(); });
+}
+
+async function startCamera(){
+  stopCamera();
+  document.getElementById('sc-status-msg').textContent='Starting camera…';
+  const sel=document.getElementById('sc-cam-select');
+  const camId=sel.value;
+  let constraints;
+  if(camId==='back'){
+    constraints={video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},focusMode:{ideal:'continuous'}},audio:false};
+  } else if(camId==='front'){
+    constraints={video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}},audio:false};
+  } else {
+    constraints={video:{deviceId:{exact:camId},width:{ideal:1920},height:{ideal:1080}},audio:false};
+  }
+  try{
+    scanStream=await navigator.mediaDevices.getUserMedia(constraints);
+    const video=document.getElementById('sc-video');
+    video.srcObject=scanStream;
+    await video.play();
+    // Torch check
+    const tracks=scanStream.getVideoTracks();
+    if(tracks.length>0){
+      torchTrack=tracks[0];
+      const caps=torchTrack.getCapabilities?.()??{};
+      document.getElementById('sc-torch-btn').style.display=caps.torch?'inline-flex':'none';
+    }
+    document.getElementById('sc-status-msg').textContent='Camera active — scanning…';
+    scanActive=true;
+    scanLoop();
+  }catch(e){
+    document.getElementById('sc-status-msg').textContent='Camera error: '+e.message;
+  }
+}
+
+function stopCamera(){
+  scanActive=false;
+  if(scanAnimFrame){ cancelAnimationFrame(scanAnimFrame); scanAnimFrame=null; }
+  if(scanStream){ scanStream.getTracks().forEach(t=>t.stop()); scanStream=null; }
+  document.getElementById('sc-video').srcObject=null;
+  document.getElementById('sc-status-msg').textContent='Camera stopped';
+}
+
+async function toggleTorch(){
+  if(!torchTrack) return;
+  torchEnabled=!torchEnabled;
+  try{
+    await torchTrack.applyConstraints({advanced:[{torch:torchEnabled}]});
+    document.getElementById('sc-torch-btn').textContent=torchEnabled?'🔦 Off':'🔦 Flash';
+  }catch(e){}
+}
+
+// Barcode scanning loop
+async function scanLoop(){
+  if(!scanActive) return;
+  const video=document.getElementById('sc-video');
+  if(video.readyState<2){ scanAnimFrame=requestAnimationFrame(scanLoop); return; }
+
+  // Try BarcodeDetector
+  if(typeof BarcodeDetector !== 'undefined'){
+    if(!scanDetector){
+      try{ scanDetector=new BarcodeDetector({formats:['ean_13','ean_8','code_128','code_39','qr_code','upc_a','upc_e','itf','data_matrix','pdf417']}); }
+      catch(e){ scanDetector=null; }
+    }
+    if(scanDetector){
+      try{
+        const barcodes=await scanDetector.detect(video);
+        if(barcodes.length>0){
+          const code=barcodes[0].rawValue;
+          processScannedCode(code);
+        }
+      }catch(e){}
+      scanAnimFrame=requestAnimationFrame(scanLoop);
+      return;
+    }
+  }
+
+  // Fallback: ZXing via canvas
+  if(!zxingReader){
+    if(!scanZxingLoaded){
+      try{
+        await loadZxing();
+        scanZxingLoaded=true;
+      }catch(e){
+        document.getElementById('sc-status-msg').textContent='Barcode library failed to load. Use manual entry.';
+        return;
+      }
+    }
+    if(window.ZXing){
+      try{
+        const hints=new Map();
+        hints.set(window.ZXing.DecodeHintType.TRY_HARDER,true);
+        hints.set(window.ZXing.DecodeHintType.POSSIBLE_FORMATS,[
+          window.ZXing.BarcodeFormat.EAN_13,window.ZXing.BarcodeFormat.EAN_8,
+          window.ZXing.BarcodeFormat.CODE_128,window.ZXing.BarcodeFormat.CODE_39,
+          window.ZXing.BarcodeFormat.QR_CODE,window.ZXing.BarcodeFormat.UPC_A,
+          window.ZXing.BarcodeFormat.UPC_E,window.ZXing.BarcodeFormat.ITF,
+          window.ZXing.BarcodeFormat.DATA_MATRIX,window.ZXing.BarcodeFormat.PDF_417
+        ]);
+        zxingReader=new window.ZXing.MultiFormatReader();
+        zxingReader.setHints(hints);
+      }catch(e){ zxingReader=null; }
+    }
+  }
+
+  if(zxingReader){
+    const canvas=document.createElement('canvas');
+    canvas.width=video.videoWidth; canvas.height=video.videoHeight;
+    const ctx=canvas.getContext('2d');
+    ctx.drawImage(video,0,0);
+
+    // Full frame pass
+    tryZxingDecode(canvas,ctx,video.videoWidth,video.videoHeight,false);
+
+    // Center crop pass
+    const cw=Math.round(video.videoWidth*0.6), ch=Math.round(video.videoHeight*0.6);
+    const cx=Math.round((video.videoWidth-cw)/2), cy=Math.round((video.videoHeight-ch)/2);
+    const crop=document.createElement('canvas');
+    crop.width=cw; crop.height=ch;
+    crop.getContext('2d').drawImage(video,cx,cy,cw,ch,0,0,cw,ch);
+    tryZxingDecode(crop,crop.getContext('2d'),cw,ch,false);
+
+    // Inverted pass
+    tryZxingDecode(canvas,ctx,video.videoWidth,video.videoHeight,true);
+  }
+
+  if(scanActive) scanAnimFrame=requestAnimationFrame(scanLoop);
+}
+
+function tryZxingDecode(canvas,ctx,w,h,invert){
+  try{
+    if(invert){
+      const imgData=ctx.getImageData(0,0,w,h);
+      for(let i=0;i<imgData.data.length;i+=4){
+        imgData.data[i]=255-imgData.data[i];
+        imgData.data[i+1]=255-imgData.data[i+1];
+        imgData.data[i+2]=255-imgData.data[i+2];
+      }
+      ctx.putImageData(imgData,0,0);
+    }
+    const lum=new window.ZXing.HTMLCanvasElementLuminanceSource(canvas);
+    const bmp=new window.ZXing.BinaryBitmap(new window.ZXing.HybridBinarizer(lum));
+    const result=zxingReader.decode(bmp);
+    if(result) processScannedCode(result.getText());
+  }catch(e){}
+}
+
+function loadZxing(){
+  return new Promise((resolve,reject)=>{
+    const s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.20.0/umd/index.min.js';
+    s.onload=resolve; s.onerror=reject;
+    document.head.appendChild(s);
+  });
+}
+
+const NOW=()=>Date.now();
+let consecutiveTimer=null;
+
+function processScannedCode(code){
+  const now=NOW();
+  if(code===scanLastCode && now-scanLastAt<2500){
+    scanConsecutive++;
+  } else {
+    scanConsecutive=1;
+    scanLastCode=code;
+  }
+  scanLastAt=now;
+  if(scanConsecutive>=2){
+    scanConsecutive=0;
+    scanLastCode='';
+    handleBarcode(code);
+  }
+}
+
+async function handleBarcode(rawCode){
+  document.getElementById('sc-status-msg').textContent=`Barcode: ${rawCode}`;
+  // Check batch – if already in batch, increment
+  if(scanBatch[rawCode]){
+    scanBatch[rawCode].qty++;
+    saveScanBatch();
+    renderScanBatch();
+    toast(`+1 ${scanBatch[rawCode].name}`,'info',1500);
+    return;
+  }
+
+  // Check local cache
+  if(barcodeCache[rawCode]){
+    const p=barcodeCache[rawCode];
+    scanBatch[rawCode]={name:p.name,price:p.price,pid:p.pid,qty:1,isNew:false,barcode:rawCode};
+    saveScanBatch(); renderScanBatch();
+    toast(`Found: ${p.name}`,'ok',1500);
+    return;
+  }
+
+  // Query Firebase - try exact, without leading zeros, with 1-2 leading zeros
+  const codes=[rawCode];
+  if(rawCode.startsWith('0')) codes.push(rawCode.replace(/^0+/,''));
+  codes.push('0'+rawCode);
+  codes.push('00'+rawCode);
+
+  for(const c of codes){
+    try{
+      const q=query(ref(db,'products'),orderByChild('barcode'),equalTo(c),limitToFirst(1));
+      const snap=await get(q);
+      if(snap.exists()){
+        let pid, p;
+        snap.forEach(ch=>{ pid=ch.key; p=ch.val(); });
+        barcodeCache[rawCode]={pid,name:p.name||'',price:p.price||0};
+        scanBatch[rawCode]={name:p.name||'',price:p.price||0,pid,qty:1,isNew:false,barcode:rawCode};
+        saveScanBatch(); renderScanBatch();
+        toast(`Found: ${p.name}`,'ok',1500);
+        return;
+      }
+    }catch(e){}
+  }
+
+  // Unknown barcode – show sheet
+  scPendingCode=rawCode;
+  scLinkedPid=''; scLinkedName='';
+  document.getElementById('sc-sheet-code').textContent=rawCode;
+  document.getElementById('sc-new-name').value='';
+  document.getElementById('sc-new-price').value='';
+  document.getElementById('sc-new-qty').value='1';
+  document.getElementById('sc-link-search').value='';
+  document.getElementById('sc-link-list').innerHTML='';
+  document.getElementById('sc-link-list').classList.remove('open');
+  document.getElementById('sc-linked-name').textContent='';
+  document.getElementById('sc-new-sheet').style.display='flex';
+  loadLinkProducts('');
+}
+
+async function loadLinkProducts(search){
+  try{
+    let q;
+    if(search){
+      const sl=search.toLowerCase();
+      q=query(ref(db,'products'),orderByChild('nameLower'),startAt(sl),endAt(sl+'\uf8ff'),limitToFirst(50));
+    } else {
+      q=query(ref(db,'products'),orderByChild('at'),limitToLast(200));
+    }
+    const snap=await get(q);
+    scLinkProducts=[];
+    if(snap.exists()) snap.forEach(c=>{ const v=c.val(); if(!v.barcode) scLinkProducts.push({pid:c.key,...v}); });
+    renderLinkList(search);
+  }catch(e){}
+}
+
+function searchLinkProducts(term){
+  if(term.length>1) loadLinkProducts(term);
+  else renderLinkList('');
+}
+
+function renderLinkList(search){
+  const list=document.getElementById('sc-link-list');
+  const items=search?scLinkProducts.filter(p=>(p.nameLower||p.name||'').includes(search.toLowerCase())):scLinkProducts;
+  if(items.length===0){ list.classList.remove('open'); return; }
+  list.innerHTML=items.slice(0,30).map(p=>`<div class="dropdown-item" data-pid="${esc(p.pid)}" data-name="${esc(p.name||'')}" data-price="${p.price||0}">${esc(p.name||'')} — ${fmtMoney(p.price||0)}</div>`).join('');
+  list.classList.add('open');
+  list.querySelectorAll('.dropdown-item').forEach(el=>{
+    el.addEventListener('click',()=>{
+      scLinkedPid=el.dataset.pid;
+      scLinkedName=el.dataset.name;
+      document.getElementById('sc-linked-name').textContent=`Linked to: ${scLinkedName}`;
+      document.getElementById('sc-link-search').value=scLinkedName;
+      list.classList.remove('open');
+    });
+  });
+}
+
+function addBatchFromSheet(){
+  const name=document.getElementById('sc-new-name').value.trim();
+  const price=parseFloat(document.getElementById('sc-new-price').value)||0;
+  const qty=Math.max(1,parseInt(document.getElementById('sc-new-qty').value)||1);
+  const code=scPendingCode;
+  if(!code) return;
+
+  if(scLinkedPid){
+    scanBatch[code]={name:scLinkedName,price,pid:scLinkedPid,qty,isNew:false,barcode:code,link:true};
+    barcodeCache[code]={pid:scLinkedPid,name:scLinkedName,price};
+  } else {
+    if(!name){ toast('Enter a name','err'); return; }
+    scanBatch[code]={name,price,pid:null,qty,isNew:true,barcode:code};
+  }
+  saveScanBatch();
+  renderScanBatch();
+  document.getElementById('sc-new-sheet').style.display='none';
+  scPendingCode=''; scLinkedPid=''; scLinkedName='';
+  toast('Added to batch','ok');
+}
+
+function renderScanBatch(){
+  const wrap=document.getElementById('sc-batch-wrap');
+  const list=document.getElementById('sc-batch-list');
+  const entries=Object.entries(scanBatch);
+  if(entries.length===0){ wrap.style.display='none'; return; }
+  wrap.style.display='block';
+  list.innerHTML=entries.map(([code,item])=>`
+    <div class="sc-batch-item">
+      <div class="sc-batch-name">
+        <div style="font-weight:600">${esc(item.name)}</div>
+        <div style="font-size:11px;color:var(--muted)">${esc(code)} · ${fmtMoney(item.price||0)}${item.isNew?'<span style="color:var(--lime);margin-left:4px">NEW</span>':''}</div>
+      </div>
+      <div class="sc-qty-ctrl">
+        <button onclick="window._scBatchQty('${esc(code)}',-1)">−</button>
+        <span>${item.qty}</span>
+        <button onclick="window._scBatchQty('${esc(code)}',1)">+</button>
+      </div>
+      <button class="btn btn-red btn-xs" onclick="window._scBatchRemove('${esc(code)}')">✕</button>
+    </div>`).join('');
+}
+
+window._scBatchQty=function(code,delta){
+  if(!scanBatch[code]) return;
+  scanBatch[code].qty=Math.max(1,scanBatch[code].qty+delta);
+  saveScanBatch(); renderScanBatch();
+};
+window._scBatchRemove=function(code){
+  delete scanBatch[code];
+  saveScanBatch(); renderScanBatch();
+};
+
+async function confirmScanBatch(){
+  const btn=document.getElementById('sc-confirm-btn');
+  btn.disabled=true; btn.textContent='Processing…';
+  const errors=[];
+  for(const [code,item] of Object.entries(scanBatch)){
+    try{
+      if(item.isNew){
+        const newRef=push(ref(db,'products'));
+        await set(newRef,{name:item.name,nameLower:(item.name||'').toLowerCase(),price:item.price||0,stock:item.qty,barcode:code,at:Date.now()});
+        barcodeCache[code]={pid:newRef.key,name:item.name,price:item.price||0};
+      } else if(item.pid){
+        await runTransaction(ref(db,`products/${item.pid}/stock`),current=>{
+          const cur=typeof current==='number'?current:0;
+          return Math.min(100000,cur+item.qty);
+        });
+        // If linked new barcode
+        if(item.link){
+          await update(ref(db,`products/${item.pid}`),{barcode:code});
+        }
+      }
+    }catch(e){ errors.push(`${item.name}: ${e.message}`); }
+  }
+  if(errors.length){ toast('Some errors: '+errors.join('; '),'err',6000); }
+  else { toast('Batch confirmed!','ok'); }
+  scanBatch={};
+  saveScanBatch(); renderScanBatch();
+  loadProducts();
+  btn.disabled=false; btn.textContent='✔ Confirm Batch';
+}
+
+// ══════════════════════════════════════════════════════
+//  ATTACH ALL LISTENERS & INIT
+// ══════════════════════════════════════════════════════
+function attachDashboardListeners(){
+  document.querySelectorAll('.period-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.period-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      currentPeriodDays=parseInt(btn.dataset.period||'0');
+      updateDashboard();
+    });
+  });
+  document.getElementById('load-older-btn').addEventListener('click',loadOlderOrders);
+  document.getElementById('export-csv-btn').addEventListener('click',exportCSV);
+  attachDashboardListeners_products();
+}
+
+</script>
+</body>
+</html>
