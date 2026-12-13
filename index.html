@@ -265,6 +265,72 @@ svg.chart{display:block;width:100%;height:auto}
   .kpi-val{font-size:18px}
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== LIGHT THEME (matches the store) ===== */
+:root{--bg:#f7f6f2;--panel:#fff;--card:#fff;--card2:#faf9f5;--lime:#4b5e4c;--lime2:#3a4d3b;--text:#1b1b1a;--muted:#6e6c66;--border:#e7e4dd;--red:#c0392b;--orange:#c9771a;--green:#2f8f5b;--blue:#3b62c9;--radius:18px;--shadow:0 2px 14px rgba(40,40,30,.06)}
+html,body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text)}
+::-webkit-scrollbar-thumb{background:#d6d2c8}
+h1,h2,.brand,.kpi-val,.earn-box-val,#greeting-text{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+/* login */
+#login-screen{background:radial-gradient(1200px 600px at 20% -10%,#eef0e6 0,transparent 60%),radial-gradient(900px 500px at 100% 100%,#f3e9e1 0,transparent 55%),var(--bg)}
+.login-card{width:100%;max-width:380px;background:#fff;border:1px solid var(--border);border-radius:22px;padding:34px 28px 28px;box-shadow:0 12px 40px rgba(60,60,40,.10);text-align:center}
+.login-mark{width:46px;height:46px;margin:0 auto 14px;border-radius:50%;background:#e9eee6;color:var(--lime);display:flex;align-items:center;justify-content:center;font-size:20px}
+.login-card h1{font-size:32px;line-height:1.1}
+.login-sub{color:var(--muted);font-size:13px;margin:6px 0 24px}
+.lf{display:block;text-align:left;margin-bottom:14px}
+.lf span{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.lf input{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:#fcfbf8;color:var(--text);transition:border-color .2s,box-shadow .2s}
+.lf input:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 3px rgba(75,94,76,.15);background:#fff}
+.login-btn{width:100%;margin-top:6px;padding:13px;border:none;border-radius:12px;background:var(--lime);color:#fff;font-weight:600;font-size:14px;transition:background .2s,transform .1s}
+.login-btn:hover{background:var(--lime2)}.login-btn:active{transform:scale(.98)}.login-btn:disabled{opacity:.6}
+#login-err{color:var(--red);font-size:12px;margin-top:14px;min-height:16px;line-height:1.5;word-break:break-word}
+/* nav */
+#topnav{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);height:60px;padding:0 16px}
+#topnav .brand{font-size:24px;color:var(--text);margin-right:14px}
+.tab-btn{color:var(--muted);font-weight:500}
+.tab-btn:hover{background:#f0eee7}
+.tab-btn.active{background:var(--lime);color:#fff;font-weight:600}
+#bell-btn,#settings-btn{color:var(--text)}
+#bell-badge{background:var(--red)}
+/* cards */
+.card,.kpi,.card-sm,.earn-box,.order-card,.complaint-card,.sc-sheet,.modal{background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)}
+.card{border-radius:16px;padding:18px}
+.kpi{border-radius:16px}.kpi-val{font-size:30px}
+.kpi-val.lime,.earn-box-val.lime,.order-code{color:var(--lime)}
+.card-title{color:var(--muted);letter-spacing:.8px}
+#greeting-text{font-size:28px}
+.panel-inner{max-width:1000px;width:100%;margin:0 auto;padding:18px 14px;gap:16px}
+/* buttons */
+.btn-lime{background:var(--lime);color:#fff}
+.btn-dark{background:#efede6;color:var(--text)}.btn-dark:hover{background:#e6e3da}
+.btn-red{background:var(--red);color:#fff}
+.period-btn{background:#fff;color:var(--muted)}
+.period-btn.active{background:var(--lime);border-color:var(--lime);color:#fff}
+/* forms */
+.form-row input,.form-row select,.form-row textarea,.search-box,.sc-manual input,.sc-cam-sel select{background:#fcfbf8;border:1px solid var(--border);color:var(--text);border-radius:12px}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus,.search-box:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 3px rgba(75,94,76,.12)}
+.form-row select option{background:#fff}
+/* tables */
+.tbl td{border-bottom:1px solid #f0eee7}.tbl tr:hover td{background:#faf9f5}
+/* badges */
+.badge-placed{background:#e6edfb;color:#2f55b8}.badge-confirmed{background:#e5efe5;color:#3a6b3c}
+.badge-shipped{background:#f1e7f8;color:#8a4bb0}.badge-out{background:#fbeedb;color:#b36a12}
+.badge-delivered{background:#dff3e6;color:#237a4b}.badge-cancelled{background:#fae3e0;color:#b3342a}.badge-return{background:#fbeedb;color:#b36a12}
+.order-items{color:#444}
+/* misc */
+.note{background:#fbf6e3;border-color:#efe3b2;color:#8a7220}
+.modal-backdrop{background:rgba(30,30,20,.35);backdrop-filter:blur(3px)}
+.modal h2{color:var(--text);font-size:26px}
+.toggle-slider{background:#d9d5ca}
+.toast{background:#fff;color:var(--text);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+#global-loader{background:rgba(247,246,242,.85)}
+.circle{background:var(--lime)}.shadow{background:rgba(75,94,76,.25)}
+.sc-qty-ctrl button{background:#fff;color:var(--text)}
+:focus-visible{outline:2px solid var(--lime)}
+@media(max-width:600px){#topnav .brand{font-size:20px}.kpi-val{font-size:24px}}
+</style>
 </head>
 <body>
 
@@ -282,41 +348,19 @@ svg.chart{display:block;width:100%;height:auto}
   </div>
 </div>
 
-<!-- LOGIN SCREEN (GLITCH THEME) -->
+<!-- LOGIN SCREEN -->
 <div id="login-screen">
-  <div class="glitch-form-wrapper">
-    <form class="glitch-card" id="login-form">
-      <div class="card-header">
-        <div class="card-title">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-            <path d="M14 3v4a1 1 0 0 0 1 1h4"></path>
-            <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"></path>
-            <path d="M12 11.5a3 3 0 0 0 -3 2.824v1.176a3 3 0 0 0 6 0v-1.176a3 3 0 0 0 -3 -2.824z"></path>
-          </svg>
-          <span>SECURE_DATA</span>
-        </div>
-        <div class="card-dots"><span></span><span></span><span></span></div>
-      </div>
-
-      <div class="card-body">
-        <div class="form-group">
-          <input type="text" id="username" name="username" autocomplete="username" required="" placeholder=" " />
-          <label for="username" class="form-label" data-text="USERNAME">USERNAME</label>
-        </div>
-
-        <div class="form-group">
-          <input type="password" id="password" name="password" autocomplete="current-password" required="" placeholder=" " />
-          <label for="password" class="form-label" data-text="ACCESS_KEY">ACCESS_KEY</label>
-        </div>
-
-        <button data-text="INITIATE_CONNECTION" type="submit" class="submit-btn" id="login-btn">
-          <span class="btn-text">INITIATE_CONNECTION</span>
-        </button>
-        <div id="login-err" role="alert"></div>
-      </div>
-    </form>
-  </div>
+  <form class="login-card" id="login-form">
+    <div class="login-mark">✦</div>
+    <h1 id="login-title">My Shop</h1>
+    <p class="login-sub">Admin dashboard</p>
+    <label class="lf"><span>Email</span>
+      <input type="email" id="username" name="username" autocomplete="username" required placeholder="you@example.com"></label>
+    <label class="lf"><span>Password</span>
+      <input type="password" id="password" name="password" autocomplete="current-password" required placeholder="••••••••"></label>
+    <button type="submit" class="login-btn" id="login-btn">Sign in</button>
+    <div id="login-err" role="alert"></div>
+  </form>
 </div>
 <script>
 if (location.protocol === 'file:') {
@@ -328,7 +372,7 @@ if (location.protocol === 'file:') {
 <div id="app">
   <!-- TOP NAV -->
   <div id="topnav">
-    <span class="brand" id="brand-name">⚡ Admin</span>
+    <span class="brand" id="brand-name">My Shop</span>
     <div id="tabs" role="tablist">
       <button class="tab-btn active" data-tab="dashboard" role="tab" aria-selected="true">Dashboard</button>
       <button class="tab-btn" data-tab="orders" role="tab" aria-selected="false">Orders</button>
@@ -553,6 +597,7 @@ const $=id=>document.getElementById(id);
 const money=n=>(Number(n)||0).toFixed(2);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(m,t='info'){const e=document.createElement('div');e.className='toast '+t;e.textContent=m;$('toast-wrap').appendChild(e);requestAnimationFrame(()=>{e.style.opacity=1;e.style.transform='none'});setTimeout(()=>e.remove(),3500)}
+db.ref('settings/shopName').once('value').then(x=>{if(x.val()){$('login-title').textContent=x.val();document.title=x.val()+' · Admin'}}).catch(()=>{});
 const STATUSES=['placed','confirmed','shipped','out','delivered','cancelled'];
 let orders=[], refs=[];
 
@@ -579,7 +624,7 @@ auth.onAuthStateChanged(u=>{
     $('lock-toggle').checked=v.ordersLocked===true;
     $('lock-msg').value=v.lockMsg||'';
     if(document.activeElement!==$('shop-name'))$('shop-name').value=v.shopName||'';
-    $('brand-name').textContent='⚡ '+(v.shopName||'My Shop')+' · Admin';
+    $('brand-name').textContent=v.shopName||'My Shop';
   });
   refs.push(st);
 });
