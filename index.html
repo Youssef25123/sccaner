@@ -559,7 +559,7 @@ let orders=[], refs=[];
 $('login-form').addEventListener('submit',async e=>{
   e.preventDefault();$('login-err').textContent='';$('login-btn').disabled=true;
   try{await auth.signInWithEmailAndPassword($('username').value.trim(),$('password').value)}
-  catch(err){$('login-err').textContent='Login failed: '+err.message}
+  catch(err){$('login-err').textContent='Login failed: '+err.message+' [page key ends: …'+firebase.app().options.apiKey.slice(-4)+']'}
   $('login-btn').disabled=false;
 });
 $('logout-btn').onclick=()=>auth.signOut();
