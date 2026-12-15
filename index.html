@@ -582,6 +582,20 @@ if (location.protocol === 'file:') {
   </div>
 </div>
 
+<script>
+// Diagnostics: never reload on submit, and show any load/script error on the login screen
+document.getElementById('login-form').setAttribute('onsubmit','return false');
+window.addEventListener('error',function(e){
+  var x=document.getElementById('login-err');if(!x)return;
+  var t=e.target&&(e.target.src||e.target.href);
+  x.textContent=t&&t!==location.href?'Could not load: '+t+' (check internet / ad-blocker)':'Page error: '+e.message+(e.lineno?' (line '+e.lineno+')':'');
+},true);
+window.addEventListener('load',function(){
+  var x=document.getElementById('login-err');
+  if(typeof firebase==='undefined'||!firebase.database)x.textContent='Firebase library did not load. Check your internet connection or disable ad-blockers for this page.';
+  else if(location.protocol==='file:')x.textContent='Cannot run from file:// — open via HTTPS (GitHub Pages / Firebase Hosting) or http://localhost.';
+});
+</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
